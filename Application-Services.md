@@ -372,5 +372,5 @@ Example:
         public ILogger<RuntimeModelInfoProvider> Logger { get; set; }
     }
 
-### Service behaviors
+## Service behaviors
 [TODO]
