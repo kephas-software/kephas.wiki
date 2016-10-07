@@ -11,14 +11,14 @@ A Kephas application uses internally all kinds of services, built-in and custom 
 
 ## Steps for defining an application service
 
-1. Define the application service contract and configure it using one of the `AppServiceContract` attributes: `[SharedAppServiceContract]`, `[ScopeSharedAppServiceContract]`, or `[AppServiceContract]` attributes.
+1. Define the application service contract and configure it using one of the `AppServiceContract` attributes: `[SharedAppServiceContract]`, `[ScopeSharedAppServiceContract]`, or `[AppServiceContract]` attributes. For the semantics of each of the attributes, please see below.
 
 2. Implement one or more application services based on the contract defined in the step above. Note: for contracts not allowing multiple service implementations, it is a recommended practice to decorate the service implementation with the `[OverridePriority]` attribute. See more on this feature below.
 
 3. Consume the service.
 
 ## Consuming the application services
-Basically there are two ways to consume these services: first, import the services either in the constructor or as public properties, and second, using the composition continer's `GetExport` or `GetExports` methods.
+Basically there are two ways to consume these services: first, import the services either in the constructor or as public properties, and second, using the composition container's `GetExport` or `GetExports` methods.
 
     /// <summary>
     /// The default implementation of a model space provider.
