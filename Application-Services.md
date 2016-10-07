@@ -127,8 +127,7 @@ Example:
         public string Value { get; }
     }	
 
-    // The two classes indicate how this metadata attribute is used.
-	
+    // The two classes below define the custom Operation metadata attribute.
     [Operation("+")]
     public class AddOperation : IOperation
     {
@@ -170,7 +169,12 @@ Example:
             return operation.Compute(parsedOperation.Item1, parsedOperation.Item3);
         }
     }
-	
+
+#### Built-in metadata attributes
+The metadata attributes indicated below are handled automatically by the infrastructure and do not need to be specified by the service implementations.
+* ProcessingPriority
+* OverridePriority
+
 ## Configuring the application service implementations
 
 ### Override priority
