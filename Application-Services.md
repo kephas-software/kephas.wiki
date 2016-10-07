@@ -207,13 +207,13 @@ Example:
         //...
     }
 
-	//... 
+    //... 
 	
-	// the following service is defined at the domain application layer.
-	// note that even if an OverridePriority would have not been specified,
-	// the CustomRequestProcessor would have been elected as implementation
-	// for the IRequestProcessor contract, because in this case the OverridePriority
-	// is Normal, which is higher than Low.
+    // the following service is defined at the domain application layer.
+    // note that even if an OverridePriority would have not been specified,
+    // the CustomRequestProcessor would have been elected as implementation
+    // for the IRequestProcessor contract, because in this case the OverridePriority
+    // is Normal, which is higher than Low.
 
     /// <summary>
     /// Provides a custom implementation of the <see cref="IRequestProcessor"/> application service contract.
@@ -226,7 +226,7 @@ Example:
 
 ### Generic application service contracts
 
-#### Closed generic service contract export
+#### Generic service contract exported as closed generic type
 
 When exposing generic application service contracts, Kephas will export the parts using the closed generic contract.
 
@@ -239,31 +239,31 @@ Example:
     [AppServiceContract]
     public interface IRequestHandler<TRequest>
     {
-	    //...
+        //...
     }
 	
-	public class ComputeRequestHandler : IRequestHandler<ComputeRequest>
-	{
-	    //...
-	}
+    public class ComputeRequestHandler : IRequestHandler<ComputeRequest>
+    {
+        //...
+    }
 	
-	public interface ICalculator
-	{
-	    //...
-	}
+    public interface ICalculator
+    {
+        //...
+    }
 	
-	public class Calculator
-	{
-	    public Calculator(IRequestHandler<ComputeRequest> handler)
-		{
-		    // the handler parameter will receive with these service definitions
+    public class Calculator
+    {
+        public Calculator(IRequestHandler<ComputeRequest> handler)
+        {
+            // the handler parameter will receive with these service definitions
             // an instance of the ComputeRequestHandler class.
-		}
+        }
 		
-	    //...
-	}
+        //...
+    }
 
-#### Generic service contract declaration with non-generic contract type
+#### Generic service contract with non-generic exported contract type
 
 Generic service contracts may be declared with a contract type different than the generic interface itself. This is particularly useful in the multiple mode scenario, when the generic argument (or arguments) type is used as a discriminator later, when consuming the services.
  
@@ -297,7 +297,7 @@ Example:
                 return;
             }
 
-			// we get the metadata as (key: string, value: object) pairs
+            // we get the metadata as (key: string, value: object) pairs
             this.RequestType = (Type)metadata.TryGetValue(nameof(this.RequestType), null);
         }
 
@@ -334,13 +334,13 @@ Consuming such services is pretty straightforward:
         }
     }
 
-In this example above, the request processing filters are exported using the non-generic `IRequestProcessingFilter` contract type, so that all of them can be collected by the composition using the non-generic contract, and later decisions may be taken based on the generic type metadata.
+In the example above, the request processing filters are exported using the non-generic `IRequestProcessingFilter` contract type, so that all of them can be collected by the composition using the non-generic contract, and later decisions may be taken based on the generic type metadata.
 Additional to the metadata collected by using the MetadataAttributes declaration, Kephas collects also from the service implementations the actual generic types and adds them to the existing composition metadata. The following rules are applies:
 * The actual generic parameter is the metadata value.
 * The adjusted name of the generic parameter is the metadata key. The adjusted name is obtained by stripping the leading “T”, if specified, and appending “Type”, if not already there.
 
-#### Open generic application service contracts
-A special kind of generic service contracts are open generic contracts. The key difference to the regular generic contracts is that the exported contract is not a base non-generic contract, but the generic contract itself, and this is marked through setting the ``AsOpenGeneric`` property to ``true``. Consequently, the exported parts are generic implementations of that generic contract, and the imports are closed generics of it.
+#### Generic service contracts exported as open generic types
+A special kind of generic service contracts are open generic exported contracts. The key difference from the other generic contracts discussed previously is that the exported contract is not a base non-generic contract, but the generic contract itself, and this is marked through setting the ``AsOpenGeneric`` property to ``true``. Consequently, the exported parts are generic implementations of that generic contract, and the imports are closed generics of it.
 
 Example:
 
