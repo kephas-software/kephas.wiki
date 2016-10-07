@@ -68,7 +68,7 @@ There are cases when only the composition context is known and, starting from it
             await ambientServicesBuilder
                     .WithNLogManager()
                     .WithNet45AppEnvironment()
-                    .WithMefCompositionContainerAsync();
+                    .WithMefCompositionContainerAsync().PreserveThreadContext();
             return ambientServicesBuilder.AmbientServices;
         }
     }
