@@ -179,8 +179,13 @@ The metadata attributes indicated below are handled automatically by the infrast
 
 ### Override priority
 
-An override priority is used for services not allowing multiple implementations at the same time, to ensure a deterministic identification of the desired service. The override priority attribute is applied on the service implementation.
-Kephas exposes its default services either with a lowest override priority (for example for null services), or with a low priority (the rest of them), to allow an uncomplicated override, because when an override priority is not provided, the normal value is used in this case.
+Let’s take the case when there is need for a service declared in single mode, but, for specialization reasons, there are multiple service implementations defined in different application layers. Such a scenario is not supported by default, because choosing one service implementation would be not deterministic. To overcome this issue, Kephas allows declaring an OverridePriority at the service implementation level, so that the composition infrastructure can make use of this information for detecting the implementation with the highest priority, which will be used as the one implementation of its declaring contract.
+
+The accepted values are **Lowest**, **Low**, **BelowNormal**, **Normal** (default value), **AboveNormal**, **High**, and **Highest**, but any integer value is accepted - the lower the value, the highest priority. 
+
+> This is a very powerful feature that allows the replacement of service implementation in a declarative way. Another benefit of this approach is that more specialized service implementations can be automatically discovered and used, without any other means of wiring up the setup of dependency injection container.
+
+> Kephas exposes its default services either with a **Lowest** override priority for the Null service implementations, or with a **Low** priority for the rest of them, to allow an uncomplicated override in higher application layers.
 
 Example:
 
@@ -190,11 +195,6 @@ Example:
     [SharedAppServiceContract]
     public interface IRequestProcessor
     {
-        /// <summary>
-        /// Processes the specified request.
-        /// </summary>
-        /// <param name="request">The request.</param>
-        /// <returns>The response.</returns>
         IResponse Process(IRequest request);
     }
 
@@ -207,7 +207,13 @@ Example:
         //...
     }
 
-In case a new service implementation with the same contract is defined and the override priority is set to a higher value, than this service implementation will be used and the previous one will be ignored.
+	//... 
+	
+	// the following service is defined at the domain application layer.
+	// note that even if an OverridePriority would have not been specified,
+	// the CustomRequestProcessor would have been elected as implementation
+	// for the IRequestProcessor contract, because in this case the OverridePriority
+	// is Normal, which is higher than Low.
 
     /// <summary>
     /// Provides a custom implementation of the <see cref="IRequestProcessor"/> application service contract.
@@ -217,8 +223,6 @@ In case a new service implementation with the same contract is defined and the o
     {
         //...
     }
-
-> This is a very powerful feature that allows the replacement of service implementation in a declarative way. A simple case is the replacement of the "Null" services provided by Kephas with real implementations. The "Null" services have always the lowest override priority.
 
 ### Generic application service contracts
 When exposing generic application service contracts, Kephas will export the parts using the generic interface, unless a `ContractType` is specified in the metadata.
