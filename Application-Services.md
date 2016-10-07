@@ -1,6 +1,6 @@
 A Kephas application uses internally all kinds of services, built-in and custom ones. Structurally, an **application service** has a *service contract* (an interface) declaring its API and one or more *service implementations* of this service contract. A good design keeps the services loosely coupled, ideally with no dependencies at the contract level; this approach has the big advantage of allowing the replacement of implementations due to new or changed requirements with no or minimum side-effects.
 
-> Consuming an application service implies using its contract and never its implementation.
+> Consuming an application service implies depending on its contract and never on its implementation.
 
 ## Aims of application services design
 * Provide an internal application SOA.
@@ -18,30 +18,31 @@ A Kephas application uses internally all kinds of services, built-in and custom 
 3. Consume the service.
 
 ## Consuming the application services
-Basically there are two ways to consume these services: first, import the services either in the constructor or as public properties, and second, using the composition container's `GetExport` or `GetExports` methods.
 
-    /// <summary>
-    /// The default implementation of a model space provider.
-    /// </summary>
+### Dependency injection
+
+The dependency injection is the recommended way of consuming services, either in the class constructor or in writable public properties.
+
+> By design, the composition infrastructure does not require any attributes to be placed on the imports, because it can infer which parameters or attributes need to be imported by their respective type. The single requirement is for the types to be registered as service contracts.
+
     public class DefaultModelSpaceProvider : IModelSpaceProvider
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DefaultModelSpaceProvider"/> class.
-        /// </summary>
-        /// <param name="modelInfoProviders">The model information providers.</param>
-        public DefaultModelSpaceProvider(ICollection<IModelInfoProvider> modelInfoProviders)
+        // A collection of services imported through the class constructor.
+        public DefaultModelSpaceProvider(ICollection<IModelInfoProvider> modelInfoProviders, IModelContainer modelContainer)
         {
-            this.ModelInfoProviders = modelInfoProviders;
             //...
         }
 
-        /// <summary>
-        /// Gets or sets the logger.
-        /// </summary>
-        public ILogger<DefaultModelSpaceProvider> Logger { get; set; }
+        // Service injected in property.
+		public IEmailService EmailService { get; set; }
         
         //...
+		
     }
+	
+### Service location
+
+There are cases when only the composition context is known and, starting from it, some services need to be consumed. In this case, the composition context's `GetExport` or `GetExports` methods may be used. However, this is not recommended because the methods using service location are not easily testable.
 
 ## Configuring the application service contracts
 
@@ -58,6 +59,9 @@ There are cases when for the same service contract multiple service implementati
 Example: 
 
     [AppServiceContract(AllowMultiple = true)]
+    public interface IConverter<TSource, TTarget> : IRequestFilter
+    {
+    }
 
 Note: generic application service contracts allow multiple registrations by default, because it is expected that multiple services will be defined with different actual generic type parameters.
 
@@ -76,10 +80,6 @@ The following conventions are applied:
 
 Example:
 
-    /// <summary>
-    /// Application service for request processing interception.
-    /// </summary>
-    /// <typeparam name="TRequest">The type of the request.</typeparam>
     [AppServiceContract(AllowMultiple = true, MetadataAttributes = new[] { typeof(ProcessingPriorityAttribute) })]
     public interface IRequestFilter<TRequest> : IRequestFilter
     {
