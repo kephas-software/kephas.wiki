@@ -17,7 +17,7 @@ A Kephas application uses internally all kinds of services, built-in and custom 
 
 3. Consume the service.
 
-## Consuming the application services
+## Consuming application services
 
 ### Dependency injection
 
@@ -42,7 +42,38 @@ The dependency injection is the recommended way of consuming services, either in
 	
 ### Service location
 
-There are cases when only the composition context is known and, starting from it, some services need to be consumed. In this case, the composition context's `GetExport` or `GetExports` methods may be used. However, this is not recommended because the methods using service location are not easily testable.
+There are cases when only the composition context is known and, starting from it, some services need to be consumed. In this case, the composition context's `GetExport` or `GetExports` methods may be used. Such cases are static contexts or class' code not included in composition.
+
+    // This class is instantiated outside the reach of the composition. 
+    // In fact, as a web application entry point, it must initialize the composition context.
+    public class Startup
+    {
+        public void Configuration(IAppBuilder app)
+        {
+            this.ConfigurationAsync(app).WaitNonLocking(TimeSpan.FromMinutes(5));
+        }
+
+        private async Task ConfigurationAsync(IAppBuilder app)
+        {
+            var ambientServices = await this.InitializeAmbientServicesAsync().PreserveThreadContext();
+
+            var appContext = new OwinAppContext(app);
+            var bootstrapper = ambientServices.CompositionContainer.GetExport<IAppBootstrapper>();
+            await bootstrapper.StartAsync(appContext).PreserveThreadContext();
+        }
+
+        private async Task<IAmbientServices> InitializeAmbientServicesAsync()
+        {
+            var ambientServicesBuilder = new AmbientServicesBuilder();
+            await ambientServicesBuilder
+                    .WithNLogManager()
+                    .WithNet45AppEnvironment()
+                    .WithMefCompositionContainerAsync();
+            return ambientServicesBuilder.AmbientServices;
+        }
+    }
+
+> This is not a recommended approach because the methods using service location are not easily testable. Additionally, because the dependency is "hidden" in code, no automatic tools can be used to identify the dependency and use it for code analysis and refactoring purposes.
 
 ## Configuring the application service contracts
 
