@@ -43,11 +43,49 @@ Basically there are two ways to consume these services: first, import the servic
         //...
     }
 
-## Configuring the application services
+## Configuring the application service contracts
+
+The approach Kephas takes is a bit different from what the existing dependency injection frameworks do. In Kephas, the emphasis is set on the service contract and that's why we configure the services at this level, almost entirely.
+
 ### Shared, scope shared, or instance based services
-* For a shared service, a singleton instance will be available within the composition container.
-* For a scope shared service, a singleton instance will be available within a scope created by the composition container. To learn more about creating scopes, please read here [TODO link].
-* For an instance based service, each dependency will trigger the creation of a new instance.
+* For a shared service, a singleton instance will be available within the composition container. Use the [SharedAppServiceContract] attribute in this case.
+* For a scope shared service, a singleton instance will be available within a scope created by the composition container. Use the [ScopeSharedAppServiceContract] attribute in this case. To learn more about creating scopes, please read here [TODO link].
+* For an instance based service, each dependency will trigger the creation of a new instance. Use the [AppServiceContract] attribute in this case.
+
+### Single or multiple mode
+There are cases when for the same service contract multiple service implementations are required. An example is when multiple partial converters can be defined between two types, and all these converters must be applied. In such a case, set the **AllowMultiple** option to true in the contract declaration. By default, the services use the single mode.
+
+Example: 
+
+    [AppServiceContract(AllowMultiple = true)]
+
+Note: generic application service contracts allow multiple registrations by default, because it is expected that multiple services will be defined with different actual generic type parameters.
+
+### Required or optional services
+
+[TODO]
+
+### Custom metadata
+Sometimes it is required to provide custom metadata at the service implementation level, especially for services in multiple mode. This metadata can be collected by the composition infrastructure and provided at the composition time for use in the client services. Because the infrastructure collects this metadata, it needs the information about it. In Kephas, this is implemented by setting the **MetadataAttributes** property to an array of attribute types exposing the metadata.
+
+The following conventions are applied:
+* The attribute types must implement `IMetadataValue<TValue>` interface. The `Value` property will provide the value associated to the metadata key.
+* The attribute type without the “Attribute” suffix will be the metadata key.
+* When declaring the contract, the supported metadata attributes must be declared.
+* The attributes must be set at the service implementations level.
+
+Example:
+
+    /// <summary>
+    /// Application service for request processing interception.
+    /// </summary>
+    /// <typeparam name="TRequest">The type of the request.</typeparam>
+    [AppServiceContract(AllowMultiple = true, MetadataAttributes = new[] { typeof(ProcessingPriorityAttribute) })]
+    public interface IRequestFilter<TRequest> : IRequestFilter
+    {
+    }
+
+## Configuring the application service implementations
 
 ### Override priority
 
@@ -91,33 +129,6 @@ In case a new service implementation with the same contract is defined and the o
     }
 
 > This is a very powerful feature that allows the replacement of service implementation in a declarative way. A simple case is the replacement of the "Null" services provided by Kephas with real implementations. The "Null" services have always the lowest override priority.
-
-### Multiple services with the same contract
-If the application service contract should allow multiple registered service implementations, set the AllowMultiple option to true in the contract declaration.
-
-Example: 
-
-    [AppServiceContract(AllowMultiple = true)]
-
-Note: generic application service contracts allow multiple registrations by default, because it is expected that multiple services will be defined with different actual generic type parameters.
-
-### Composition metadata
-Application services may indicate metadata attributes that they use. The following conventions are applied:
-* The attributes must implement `IMetadataValue<TValue>`. The `Value` property will provide the value of the metadata key.
-* The attribute type without the “Attribute” suffix will be the metadata key.
-* When declaring the contract, the supported metadata attributes must be declared.
-* The attributes are applied to the service implementations.
-
-Example:
-
-    /// <summary>
-    /// Application service for request processing interception.
-    /// </summary>
-    /// <typeparam name="TRequest">The type of the request.</typeparam>
-    [AppServiceContract(AllowMultiple = true, MetadataAttributes = new[] { typeof(ProcessingPriorityAttribute) })]
-    public interface IRequestFilter<TRequest> : IRequestFilter
-    {
-    }
 
 ### Generic application service contracts
 When exposing generic application service contracts, Kephas will export the parts using the generic interface, unless a `ContractType` is specified in the metadata.
