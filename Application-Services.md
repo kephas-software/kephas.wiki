@@ -23,7 +23,6 @@ Basically there are two ways to consume these services: first, import the servic
     /// <summary>
     /// The default implementation of a model space provider.
     /// </summary>
-    [OverridePriority(Priority.Low)]
     public class DefaultModelSpaceProvider : IModelSpaceProvider
     {
         /// <summary>
@@ -44,8 +43,13 @@ Basically there are two ways to consume these services: first, import the servic
         //...
     }
 
-## Configure the application services
-### Override priorities
+## Configuring the application services
+### Shared, scope shared, or instance based services
+* For a shared service, a singleton instance will be available within the composition container.
+* For a scope shared service, a singleton instance will be available within a scope created by the composition container. To learn more about creating scopes, please read here [TODO link].
+* For an instance based service, each dependency will trigger the creation of a new instance.
+
+### Override priority
 
 An override priority is used for services not allowing multiple implementations at the same time, to ensure a deterministic identification of the desired service. The override priority attribute is applied on the service implementation.
 Kephas exposes its default services either with a lowest override priority (for example for null services), or with a low priority (the rest of them), to allow an uncomplicated override, because when an override priority is not provided, the normal value is used in this case.
@@ -88,7 +92,7 @@ In case a new service implementation with the same contract is defined and the o
 
 > This is a very powerful feature that allows the replacement of service implementation in a declarative way. A simple case is the replacement of the "Null" services provided by Kephas with real implementations. The "Null" services have always the lowest override priority.
 
-## Multiple services with the same contract
+### Multiple services with the same contract
 If the application service contract should allow multiple registered service implementations, set the AllowMultiple option to true in the contract declaration.
 
 Example: 
