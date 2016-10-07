@@ -225,21 +225,49 @@ Example:
     }
 
 ### Generic application service contracts
-When exposing generic application service contracts, Kephas will export the parts using the generic interface, unless a `ContractType` is specified in the metadata.
 
-Example of generic export contract type:
+#### Closed generic service contract export
+
+When exposing generic application service contracts, Kephas will export the parts using the closed generic contract.
+
+Example:
 
     /// <summary>
     /// Application service for handling requests.
     /// </summary>
     /// <typeparam name="TRequest">The type of the request.</typeparam>
     [AppServiceContract]
-    public interface IRequestHandler<TRequest> : IRequestHandler
+    public interface IRequestHandler<TRequest>
     {
+	    //...
     }
+	
+	public class ComputeRequestHandler : IRequestHandler<ComputeRequest>
+	{
+	    //...
+	}
+	
+	public interface ICalculator
+	{
+	    //...
+	}
+	
+	public class Calculator
+	{
+	    public Calculator(IRequestHandler<ComputeRequest> handler)
+		{
+		    // the handler parameter will receive with these service definitions
+            // an instance of the ComputeRequestHandler class.
+		}
+		
+	    //...
+	}
 
-In this example, the request handlers are exporting using the generic IRequestHandler contract type.
-Example of the non-generic export contract type:
+#### Generic service contract declaration with non-generic contract type
+
+Generic service contracts may be declared with a contract type different than the generic interface itself. This is particularly useful in the multiple mode scenario, when the generic argument (or arguments) type is used as a discriminator later, when consuming the services.
+ 
+Example:
 
     /// <summary>
     /// Application service for request processing interception.
@@ -252,19 +280,44 @@ Example of the non-generic export contract type:
     /// Application service for request processing interception.
     /// </summary>
     /// <typeparam name="TRequest">The type of the request.</typeparam>
-    [AppServiceContract(AllowMultiple = true, 
-        MetadataAttributes = new[] { typeof(ProcessingPriorityAttribute) }, 
-        ContractType = typeof(IRequestProcessingFilter))]
+    [AppServiceContract(AllowMultiple = true, ContractType = typeof(IRequestProcessingFilter))]
     public interface IRequestProcessingFilter<TRequest> : IRequestProcessingFilter
         where TRequest : IRequest
     {
+    }
+
+    // Metadata for <see cref="IRequestProcessingFilter"/>.
+    public class RequestProcessingFilterMetadata : AppServiceMetadata
+    {
+        public RequestProcessingFilterMetadata(IDictionary<string, object> metadata)
+            : base(metadata)
+        {
+            if (metadata == null)
+            {
+                return;
+            }
+
+			// we get the metadata as (key: string, value: object) pairs
+            this.RequestType = (Type)metadata.TryGetValue(nameof(this.RequestType), null);
+        }
+
+        public RequestProcessingFilterMetadata(Type requestType, int processingPriority = 0, int overridePriority = 0)
+            : base(processingPriority, overridePriority)
+        {
+            this.RequestType = requestType;
+        }
+
+        /// <summary>
+        /// Gets the type of the request.
+        /// </summary>
+        public Type RequestType { get; }
     }
 
 Consuming such services is pretty straightforward:
 
     public class RequestProcessor : IRequestProcessor
     {
-        public RequestProcessor(IList<IExportFactory<IRequestProcessingFilter, RequestProcessingFilterMetadata>> filterFactories)
+        public RequestProcessor(ICollection<IExportFactory<IRequestProcessingFilter, RequestProcessingFilterMetadata>> filterFactories)
         {
         }
         
@@ -272,15 +325,22 @@ Consuming such services is pretty straightforward:
         public IList<IExportFactory<IRequestProcessingFilter, RequestProcessingFilterMetadata>> FilterFactories { get; set; }
 
         // NOTE: both ways of service injection are illustrated above, for demo purposes. In real life use either of them, but not both at the same time for the same dependency.
+		
+        public ProcessRequest<TRequest>(TRequest request)
+        {
+            // use the automatically provided RequestType metadata.
+            var filter = this.FilterFactories.FirstOrDefault(f => f.Metadata.RequestType == typeof(TRequest));
+            filter?.Apply();
+        }
     }
 
-In this second example, the request processing filters are exported using the non-generic `IRequestProcessingFilter` contract type, so that all of them can be collected by the composition using the non-generic contract, and later decisions may be taken based on the generic type metadata.
+In this example above, the request processing filters are exported using the non-generic `IRequestProcessingFilter` contract type, so that all of them can be collected by the composition using the non-generic contract, and later decisions may be taken based on the generic type metadata.
 Additional to the metadata collected by using the MetadataAttributes declaration, Kephas collects also from the service implementations the actual generic types and adds them to the existing composition metadata. The following rules are applies:
 * The actual generic parameter is the metadata value.
 * The adjusted name of the generic parameter is the metadata key. The adjusted name is obtained by stripping the leading “T”, if specified, and appending “Type”, if not already there.
 
-### Open generic application service contracts
-A special kind of generic contracts are open generic contracts. The key difference to the regular generic contracts is that the exported contract is not a base non-generic contract, but the generic contract itself, and this is marked through setting the ``AsOpenGeneric`` property to ``true``. Consequently, the exported parts are generic implementations of that generic contract, and the imports are closed generics of it.
+#### Open generic application service contracts
+A special kind of generic service contracts are open generic contracts. The key difference to the regular generic contracts is that the exported contract is not a base non-generic contract, but the generic contract itself, and this is marked through setting the ``AsOpenGeneric`` property to ``true``. Consequently, the exported parts are generic implementations of that generic contract, and the imports are closed generics of it.
 
 Example:
 
