@@ -75,16 +75,23 @@ There are cases when only the composition context is known and, starting from it
 
 > This is not a recommended approach because the methods using service location are not easily testable. Additionally, because the dependency is "hidden" in code, no automatic tools can be used to identify the dependency and use it for code analysis and refactoring purposes.
 
+## Conventions
+
+* Null service implementations: these are service implementation that do not do anything. They are just there so that the composition finds at least one implementation of a service contract.
+* Default service implementations: these are service implementations that are defined at the highest abstraction layer where they can be defined. They provide a useful functionality, but they can be overriden by more specialized services.
+
 ## Configuring the application service contracts
 
 The approach Kephas takes is a bit different from what the existing dependency injection frameworks do. In Kephas, the emphasis is set on the service contract and that's why we configure the services at this level, almost entirely.
 
 ### Shared, scope shared, or instance based services
+
 * For a shared service, a singleton instance will be available within the composition container. Use the [SharedAppServiceContract] attribute in this case.
 * For a scope shared service, a singleton instance will be available within a scope created by the composition container. Use the [ScopeSharedAppServiceContract] attribute in this case. To learn more about creating scopes, please read here [TODO link].
 * For an instance based service, each dependency will trigger the creation of a new instance. Use the [AppServiceContract] attribute in this case.
 
 ### Single or multiple mode
+
 There are cases when for the same service contract multiple service implementations are required. An example is when multiple partial converters can be defined between two types, and all these converters must be applied. In such a case, set the **AllowMultiple** option to true in the contract declaration. By default, the services use the single mode.
 
 Example: 
@@ -95,10 +102,6 @@ Example:
     }
 
 Note: generic application service contracts allow multiple registrations by default, because it is expected that multiple services will be defined with different actual generic type parameters.
-
-### Required or optional services
-
-[TODO]
 
 ### Custom metadata
 Sometimes it is required to provide custom metadata at the service implementation level, especially for services in multiple mode. This metadata can be collected by the composition infrastructure and provided at the composition time for use in the client services. Because the infrastructure collects this metadata, it needs the information about it. In Kephas, this is implemented by setting the **MetadataAttributes** property to an array of attribute types exposing the metadata.
@@ -111,11 +114,85 @@ The following conventions are applied:
 
 Example:
 
-    [AppServiceContract(AllowMultiple = true, MetadataAttributes = new[] { typeof(ProcessingPriorityAttribute) })]
-    public interface IRequestFilter<TRequest> : IRequestFilter
+	// This is the attribute providing the metadata
+    public class OperationAttribute : Attribute, IMetadataValue<string>
     {
+        /// <summary>
+        /// Initializes a new instance of the CalculatorConsole.Operations.OperationAttribute class.
+        /// </summary>
+        /// <param name="operation">The operation.</param>
+        public OperationAttribute(string operation)
+        {
+            this.Value = operation;
+        }
+
+        /// <summary>
+        /// Gets the metadata value.
+        /// </summary>
+        /// <value>
+        /// The metadata value.
+        /// </value>
+        object IMetadataValue.Value => this.Value;
+
+        /// <summary>
+        /// Gets the metadata value.
+        /// </summary>
+        /// <value>
+        /// The metadata value.
+        /// </value>
+        public string Value { get; }
+    }	
+
+	// The two classes indicate how this metadata attribute is used.
+	
+    [Operation("+")]
+    public class AddOperation : IOperation
+    {
+        public int Compute(int op1, int op2)
+        {
+            return op1 + op2;
+        }
     }
 
+    [Operation("-")]
+    public class SubtractOperation : IOperation
+    {
+        public int Compute(int op1, int op2)
+        {
+            return op1 - op2;
+        }
+    }
+
+	// This is the declaration of the Operation metadata in the service contract.
+    [SharedAppServiceContract(AllowMultiple = true, MetadataAttributes = new[] { typeof(OperationAttribute) })]
+    public interface IOperation
+    {
+        int Compute(int op1, int op2);
+    }
+	
+	// This is how custom metadata is consumed
+    public class Calculator : ICalculator
+    {
+        private readonly IParser parser;
+
+        public Calculator(ICollection<IExportFactory<IOperation, OperationMetadata>> operationFactories, IParser parser)
+        {
+            this.parser = parser;
+            this.OperationsDictionary = operationFactories.ToDictionary(
+                e => e.Metadata.Operation,
+                e => e.CreateExport().Value);
+        }
+
+        public IDictionary<string, IOperation> OperationsDictionary { get; set; }
+
+        public int Compute(string input)
+        {
+            var parsedOperation = this.parser.Parse(input, this.OperationsDictionary.Select(op => op.Key));
+            var operation = this.OperationsDictionary[parsedOperation.Item2];
+            return operation.Compute(parsedOperation.Item1, parsedOperation.Item3);
+        }
+    }
+	
 ## Configuring the application service implementations
 
 ### Override priority
