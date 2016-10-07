@@ -101,7 +101,7 @@ Example:
     {
     }
 
-Note: generic application service contracts allow multiple registrations by default, because it is expected that multiple services will be defined with different actual generic type parameters.
+> Generic application service contracts allow multiple registrations by default, because it is expected that multiple services will be defined with different actual generic type parameters.
 
 ### Custom metadata
 Sometimes it is required to provide custom metadata at the service implementation level, especially for services in multiple mode. This metadata can be collected by the composition infrastructure and provided at the composition time for use in the client services. Because the infrastructure collects this metadata, it needs the information about it. In Kephas, this is implemented by setting the **MetadataAttributes** property to an array of attribute types exposing the metadata.
@@ -114,63 +114,41 @@ The following conventions are applied:
 
 Example:
 
-	// This is the attribute providing the metadata
+    // This is the attribute providing the metadata
     public class OperationAttribute : Attribute, IMetadataValue<string>
     {
-        /// <summary>
-        /// Initializes a new instance of the CalculatorConsole.Operations.OperationAttribute class.
-        /// </summary>
-        /// <param name="operation">The operation.</param>
         public OperationAttribute(string operation)
         {
             this.Value = operation;
         }
 
-        /// <summary>
-        /// Gets the metadata value.
-        /// </summary>
-        /// <value>
-        /// The metadata value.
-        /// </value>
         object IMetadataValue.Value => this.Value;
 
-        /// <summary>
-        /// Gets the metadata value.
-        /// </summary>
-        /// <value>
-        /// The metadata value.
-        /// </value>
         public string Value { get; }
     }	
 
-	// The two classes indicate how this metadata attribute is used.
+    // The two classes indicate how this metadata attribute is used.
 	
     [Operation("+")]
     public class AddOperation : IOperation
     {
-        public int Compute(int op1, int op2)
-        {
-            return op1 + op2;
-        }
+        public int Compute(int op1, int op2) => op1 + op2;
     }
 
     [Operation("-")]
     public class SubtractOperation : IOperation
     {
-        public int Compute(int op1, int op2)
-        {
-            return op1 - op2;
-        }
+        public int Compute(int op1, int op2) => op1 - op2;
     }
 
-	// This is the declaration of the Operation metadata in the service contract.
+    // This is the declaration of the Operation metadata in the service contract.
     [SharedAppServiceContract(AllowMultiple = true, MetadataAttributes = new[] { typeof(OperationAttribute) })]
     public interface IOperation
     {
         int Compute(int op1, int op2);
     }
 	
-	// This is how custom metadata is consumed
+    // This is how custom metadata is consumed
     public class Calculator : ICalculator
     {
         private readonly IParser parser;
