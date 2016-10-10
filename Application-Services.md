@@ -271,12 +271,12 @@ Example:
 
 > Please read also the section related to the generic service contracts to learn about the metadata collected from the generic parameters.
 
-#### AppServiceImplementationType
+### AppServiceImplementationType
 The `AppServiceImplementationType` is metadata indicating the actual implementation of the application service. One of the most simple use cases is, when debugging, to see what is the actual implementation without creating the service.
 
-### Generic application service contracts
+## Generic application service contracts
 
-#### Generic service contract exported as closed generic type
+### Generic service contract exported as closed generic type
 
 When exposing generic application service contracts, Kephas will export the parts using the closed generic contract.
 
@@ -313,7 +313,7 @@ Example:
         //...
     }
 
-#### Generic service contract with non-generic exported contract type
+### Generic service contract with non-generic exported contract type
 
 Generic service contracts may be declared with a contract type different than the generic interface itself. This is particularly useful in the multiple mode scenario, when the generic argument (or arguments) type is used as a discriminator later, when consuming the services.
  
@@ -386,14 +386,14 @@ Consuming such services is pretty straightforward:
 
 In the example above, the request processing filters are exported using the non-generic `IRequestProcessingFilter` contract type, so that all of them can be collected by the composition using the non-generic contract, and later decisions may be taken based on the generic type metadata.
 
-##### Collected metadata
+#### Collected metadata
 Additionally to the metadata collected by using the MetadataAttributes declaration, Kephas collects also from the service implementations the actual generic types and adds them to the existing composition metadata. The following rules are applies:
 * The actual generic parameter is the metadata value.
 * The adjusted name of the generic parameter is the metadata key. The adjusted name is obtained by stripping the leading “T”, if specified, and appending “Type”, if not already there.
 
 In the example above, for the service `IRequestProcessingFilter<TRequest>` the `RequestType` was collected without declaring explicitly a metadata attribute for it (note also the transformation `TRequest` -> `RequestType`).
 
-#### Generic service contracts exported as open generic types
+### Generic service contracts exported as open generic types
 A special kind of generic service contracts are open generic exported contracts. The key difference from the other generic contracts discussed previously is that the exported contract is not a base non-generic contract, but the generic contract itself, and this is marked through setting the ``AsOpenGeneric`` property to ``true``. Consequently, the exported parts are generic implementations of that generic contract, and the imports are closed generics of it.
 
 Example:
