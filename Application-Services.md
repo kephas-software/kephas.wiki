@@ -224,6 +224,26 @@ Example:
         //...
     }
 
+### Processing priority
+When importing services in multiple mode, sometimes it is needed to sort these services to provide a logical order of invoking their functionality. Such a case may be a list of converters between two types, where they must be applied in a particular order.
+
+Example:
+
+    [ScopeSharedAppServiceContract(Scopes.AuthenticatedScope, AllowMultiple = true)]
+    public interface IConverter<in TSourceType, in TTargetType> : IModelConverter
+        where TSourceType : class
+        where TTargetType : class
+    {
+    }
+
+    [ProcessingPriority(Priority.AboveNormal)]
+    public class UserToUserViewModelConverter : IConverter<IUser, IUserViewModel>
+    {
+        //...
+    }
+
+> Please read also the section related to the generic service contracts to learn about the metadata collected from the generic parameters.
+
 ### Generic application service contracts
 
 #### Generic service contract exported as closed generic type
@@ -335,9 +355,13 @@ Consuming such services is pretty straightforward:
     }
 
 In the example above, the request processing filters are exported using the non-generic `IRequestProcessingFilter` contract type, so that all of them can be collected by the composition using the non-generic contract, and later decisions may be taken based on the generic type metadata.
-Additional to the metadata collected by using the MetadataAttributes declaration, Kephas collects also from the service implementations the actual generic types and adds them to the existing composition metadata. The following rules are applies:
+
+##### Collected metadata
+Additionally to the metadata collected by using the MetadataAttributes declaration, Kephas collects also from the service implementations the actual generic types and adds them to the existing composition metadata. The following rules are applies:
 * The actual generic parameter is the metadata value.
 * The adjusted name of the generic parameter is the metadata key. The adjusted name is obtained by stripping the leading “T”, if specified, and appending “Type”, if not already there.
+
+In the example above, for the service `IRequestProcessingFilter<TRequest>` the `RequestType` was collected without declaring explicitly a metadata attribute for it (note also the transformation `TRequest` -> `RequestType`).
 
 #### Generic service contracts exported as open generic types
 A special kind of generic service contracts are open generic exported contracts. The key difference from the other generic contracts discussed previously is that the exported contract is not a base non-generic contract, but the generic contract itself, and this is marked through setting the ``AsOpenGeneric`` property to ``true``. Consequently, the exported parts are generic implementations of that generic contract, and the imports are closed generics of it.
