@@ -78,7 +78,7 @@ There are cases when only the composition context is known and, starting from it
 ## Conventions
 
 * Null service implementations: these are service implementation that do not do anything. They are just there so that the composition finds at least one implementation of a service contract.
-* Default service implementations: these are service implementations that are defined at the highest abstraction layer where they can be defined. They provide a useful functionality, but they can be overriden by more specialized services.
+* Default service implementations: these are service implementations that are defined at the highest abstraction layer where they can be defined. They provide a useful functionality, but they can be overridden by more specialized services.
 
 ## Configuring the application service contracts
 
@@ -181,7 +181,7 @@ The metadata attributes indicated below are handled automatically by the infrast
 
 Let’s take the case when there is need for a service declared in single mode, but, for specialization reasons, there are multiple service implementations defined in different application layers. Such a scenario is not supported by default, because choosing one service implementation would be not deterministic. To overcome this issue, Kephas allows declaring an OverridePriority at the service implementation level, so that the composition infrastructure can make use of this information for detecting the implementation with the highest priority, which will be used as the one implementation of its declaring contract.
 
-The accepted values are **Lowest**, **Low**, **BelowNormal**, **Normal** (default value), **AboveNormal**, **High**, and **Highest**, but any integer value is accepted - the lower the value, the highest priority. 
+The accepted values are **Lowest**, **Low**, **BelowNormal**, **Normal** (default value), **AboveNormal**, **High**, and **Highest**, but any integer value is accepted - the lower the value, the highest the priority. 
 
 > This is a very powerful feature that allows the replacement of service implementation in a declarative way. Another benefit of this approach is that more specialized service implementations can be automatically discovered and used, without any other means of wiring up the setup of dependency injection container.
 
