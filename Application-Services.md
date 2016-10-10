@@ -231,7 +231,7 @@ When importing services in multiple mode, sometimes it is needed to sort these s
 
 Example:
 
-    [ScopeSharedAppServiceContract(Scopes.AuthenticatedScope, AllowMultiple = true)]
+    [ScopeSharedAppServiceContract(Scopes.AuthenticatedScope, AllowMultiple = true, ContractType = typeof(IConverter))]
     public interface IConverter<in TSourceType, in TTargetType> : IConverter
         where TSourceType : class
         where TTargetType : class
@@ -244,19 +244,35 @@ Example:
         //...
     }
 
-    [ProcessingPriority(Priority.Normal)]
+    // if no processing priority is specified, Priority.Normal is considered.
     public class DefaultUserToUserViewModelConverter : IConverter<IUser, IUserViewModel>
     {
         //...
     }
 
-    [ProcessingPriority(Priority.BelowNormal)]
+    // can also use integer values.
+    [ProcessingPriority(100)]
     public class AfterUserToUserViewModelConverter : IConverter<IUser, IUserViewModel>
     {
         //...
     }
 
+
+    // service consuming the model converters.
+    public class DefaultConversionService : IConversionService
+    {
+        public DefaultConversionService(IList<IExportFactory<IConverter, ConverterMetadata>> lazyConverters)
+        {
+            this.converters = (from b in lazyConverters ?? new List<IExportFactory<IConverter, ConverterMetadata>>()
+                              orderby b.Metadata.ProcessingPriority
+                              select b.CreateExport().Value).ToList();
+        }
+    }
+
 > Please read also the section related to the generic service contracts to learn about the metadata collected from the generic parameters.
+
+#### AppServiceImplementationType
+The `AppServiceImplementationType` is metadata indicating the actual implementation of the application service. One of the most simple use cases is, when debugging, to see what is the actual implementation without creating the service.
 
 ### Generic application service contracts
 
