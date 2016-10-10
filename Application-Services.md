@@ -97,8 +97,9 @@ There are cases when for the same service contract multiple service implementati
 Example: 
 
     [AppServiceContract(AllowMultiple = true)]
-    public interface IConverter<TSource, TTarget> : IRequestFilter
+    public interface IConverter<TSource, TTarget>
     {
+        ConversionResult Convert(TSource source, TTarget target);
     }
 
 > Generic application service contracts allow multiple registrations by default, because it is expected that multiple services will be defined with different actual generic type parameters.
@@ -174,6 +175,7 @@ Example:
 The metadata attributes indicated below are handled automatically by the infrastructure and do not need to be specified by the service implementations.
 * ProcessingPriority
 * OverridePriority
+* AppServiceImplementationType
 
 ## Configuring the application service implementations
 
@@ -230,14 +232,26 @@ When importing services in multiple mode, sometimes it is needed to sort these s
 Example:
 
     [ScopeSharedAppServiceContract(Scopes.AuthenticatedScope, AllowMultiple = true)]
-    public interface IConverter<in TSourceType, in TTargetType> : IModelConverter
+    public interface IConverter<in TSourceType, in TTargetType> : IConverter
         where TSourceType : class
         where TTargetType : class
     {
     }
 
     [ProcessingPriority(Priority.AboveNormal)]
-    public class UserToUserViewModelConverter : IConverter<IUser, IUserViewModel>
+    public class BeforeUserToUserViewModelConverter : IConverter<IUser, IUserViewModel>
+    {
+        //...
+    }
+
+    [ProcessingPriority(Priority.Normal)]
+    public class DefaultUserToUserViewModelConverter : IConverter<IUser, IUserViewModel>
+    {
+        //...
+    }
+
+    [ProcessingPriority(Priority.BelowNormal)]
+    public class AfterUserToUserViewModelConverter : IConverter<IUser, IUserViewModel>
     {
         //...
     }
