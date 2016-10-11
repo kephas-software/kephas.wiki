@@ -4,6 +4,6 @@
 
 [Application Services](https://github.com/quartz-software/kephas/wiki/Application-Services)
 
-[Composition](https://github.com/quartz-software/kephas/wiki/Composition)
+[Composition/Dependency Injection](https://github.com/quartz-software/kephas/wiki/Composition-and-Dependency-Injection)
 
 [Multidimensional Model](https://github.com/quartz-software/kephas/wiki/Multidimensional-Model)
