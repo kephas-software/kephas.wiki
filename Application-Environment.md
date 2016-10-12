@@ -8,3 +8,28 @@ The ``AmbientServices`` class is the root container of application services. A r
 * Instancing: **singleton (shared)**
 
 > For classes not participating in composition, as well as for static context, the ambient services are accessible through ``AmbientServices.Instance`` static property. However, due to the very nature of static members, accessing this property is strongly discouraged, instead the ambient services should be injected through composition.
+
+## Ambient services builder
+
+The ``AmbientServicesBuilder`` is the class used for initializing the ambient services. If the ``AmbientServices`` instance is provided in the constructor, that instance is configured, otherwise the ``AmbientServices.Instance`` is used.
+
+Example:
+
+    await ambientServicesBuilder
+            .WithNLogManager()
+            .WithNet45AppEnvironment()
+            .WithMefCompositionContainerAsync();
+
+    var compositionContainer = ambientServicesBuilder.AmbientServices.CompositionContainer;
+    var appBootstrapper = compositionContainer.GetExport<IAppBootstrapper>();
+    await appBootstrapper.StartAsync(new AppContext());
+
+## Application manifest
+
+The application manifest is a service providing information about the application being currently executed.
+
+* ''Name'': provides the application name. This information could be used to identify the application within a microservices federation.
+* ''Version'': provides the application version.
+
+* Service contract: **IAppManifest**
+* Instancing: **singleton (shared)**
