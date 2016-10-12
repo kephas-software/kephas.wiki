@@ -45,7 +45,7 @@ Bootstrapping the application has a single entry point and this is the bootstrap
 
 * *StartAsync*: method called upon application startup. The context parameter is used to pass to the bootstrapper contextual information required in the initialization process.
 
-Typically, implementations of the application bootstrapper service will aggregate initializer services, which in turn will start initialization of different application aspects.
+Typically, implementations of the application bootstrapper service will aggregate initializer services, which in turn will start initialization of different application aspects. A default implementation is already provided by Kephas, so there is not really needed to come up with a custom implementation.
 
 * Service contract: **IAppBootstrapper**
 * Instancing: **singleton (shared)**
