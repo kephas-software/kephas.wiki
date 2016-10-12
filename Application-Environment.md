@@ -28,8 +28,10 @@ Example:
 
 The application manifest is a service providing information about the application being currently executed.
 
-* ''Name'': provides the application name. This information could be used to identify the application within a microservices federation.
-* ''Version'': provides the application version.
+* *Name*: provides the application name. This information could be used to identify the application within a microservices federation.
+* *Version*: provides the application version.
+
+By default, there is no application manifest service
 
 * Service contract: **IAppManifest**
 * Instancing: **singleton (shared)**
