@@ -15,6 +15,7 @@ The ``AmbientServicesBuilder`` is the class used for initializing the ambient se
 
 Example:
 
+    var ambientServicesBuilder = new AmbientServicesBuilder();
     await ambientServicesBuilder
             .WithNLogManager()
             .WithNet45AppEnvironment()
