@@ -1,4 +1,4 @@
-Applications typically need some environment around them, acting like a root for accessing services.
+Applications typically need some environment around them, acting like a root for accessing services, and Kephas applications are no different. In the following we present the built-in services for initializing and accessing this environment in Kephas, so that building applications of all kinds remains flexible while being powerful.
 
 ## Ambient services
 
