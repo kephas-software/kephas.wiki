@@ -50,6 +50,7 @@ Typically, implementations of the application bootstrapper service will aggregat
 * Service contract: **IAppBootstrapper**
 * Instancing: **singleton (shared)**
 * Mode: **single**
+* Default implementation: **DefaultAppBootstrapper**
 
 ## Application initializers
 
