@@ -6,6 +6,7 @@ The ``AmbientServices`` class is the root container of application services. A r
 
 * Service contract: **IAmbientServices**
 * Instancing: **singleton (shared)**
+* Mode: **single**
 
 > For classes not participating in composition, as well as for static context, the ambient services are accessible through ``AmbientServices.Instance`` static property. However, due to the very nature of static members, accessing this property is strongly discouraged, instead the ambient services should be injected through composition.
 
@@ -36,3 +37,24 @@ By default, there is no application manifest service provided by the framework, 
 
 * Service contract: **IAppManifest**
 * Instancing: **singleton (shared)**
+* Mode: **single**
+
+## Application bootstrapping
+
+Bootstrapping the application has a single entry point and this is the bootstrapping service. It provides a single method, ``StartAsync``, which can be invoked to initialize the start procedure.
+
+* *StartAsync*: method called upon application startup. The context parameter is used to pass to the bootstrapper contextual information required in the initialization process.
+
+Typically, implementations of the application bootstrapper service will aggregate initializer services, which in turn will start initialization of different application aspects.
+
+* Service contract: **IAppBootstrapper**
+* Instancing: **singleton (shared)**
+* Mode: **single**
+
+## Application initializers
+
+Application initializers are services used to initialize the application upon starting. They are typically called in order of their processing priority by the application bootstrapper, but the actual implementation may vary.
+
+* Service contract: **IAppInitializer**
+* Instancing: **singleton (shared)**
+* Mode: **multiple**
