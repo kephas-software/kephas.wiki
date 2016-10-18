@@ -40,4 +40,4 @@ The **Aspect** dimension identifies orthogonal aspects within the application. C
 
 > The **Aspect** dimension is aggregatable because it may provide logical aspects of the same element, which, after aggregation, are combined into one integral element.
 
-> By default, Kephas provide a default dimension element named **Main**, identifying the main concern.
+> By default, Kephas provide a default dimension element named **Main**.
