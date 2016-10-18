@@ -2,8 +2,8 @@
 ## Aims of a multidimensional model
 ...
 Model dimensions
-* AppLayer
-* Model
+* AppFamily
+* App
 * Module
 * Scope
 * Aspect
