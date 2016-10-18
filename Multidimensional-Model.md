@@ -34,8 +34,10 @@ The **Scope** Dimension identifies an application scope. Application scopes may 
 > The **Scope** dimension is not aggregatable because the scope provides an orthogonal view over the application.
 
 #### Aspect
-The **Aspect** dimension identifies orthogonal aspects within the application. By default, Kephas provide a default dimension element named 'Main', identifying the main concern.
+The **Aspect** dimension identifies orthogonal aspects within the application. Combining them provides an integral view of the model.
 
 * Aggregatable: yes.
 
-> The **Aspect** dimension is aggregatable because it may provide logical aspects of the same element, which, after aggregation, are weaved into one integral element.
+> The **Aspect** dimension is aggregatable because it may provide logical aspects of the same element, which, after aggregation, are combined into one integral element.
+
+> By default, Kephas provide a default dimension element named **Main**, identifying the main concern.
