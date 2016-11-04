@@ -17,9 +17,53 @@ The infrastructure for composition includes:
     * *IImportConventionsBuilder*: contract for constructing import conventions on parts. Used by the part conventions builder.
 * *IConventionsRegistrar*: contract for applying composition conventions on candidate types. Used by convention builders to register the conventions.
 * *IExportProvider*: marker interface used solely for collecting the exports providers. It is the responsibility of each specific implementation to handle how these export providers are used.
+* *IExportFactory*, *IExport*: interfaces used for indicating dependencies to a factory of parts. Also used to provide metadata about a part.
 
 ### Composition metadata
-[TODO]
+Composition metadata is information collected by the composition container about the parts, based on the rules specified in the conventions builder. It is provided as an `IDictionary<string, object>`, but can also be typed, in which case it must be a class providing a constructor accepting a single parameter of the indicated dictionary type. For convenience, Kephas provides the `ExportMetadataBase` type as a base for metadata classes, or the more specialized `AppServiceMetadata` for application services.
+
+
+    /// <summary>
+    /// A serializer metadata.
+    /// </summary>
+    public class SerializerMetadata : AppServiceMetadata
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SerializerMetadata"/> class.
+        /// </summary>
+        /// <param name="metadata">The metadata.</param>
+        public SerializerMetadata(IDictionary<string, object> metadata)
+            : base(metadata)
+        {
+            if (metadata == null)
+            {
+                return;
+            }
+
+            this.FormatType = (Type)metadata.TryGetValue(nameof(this.FormatType), null);
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SerializerMetadata" /> class.
+        /// </summary>
+        /// <param name="formatType">        Type of the format.</param>
+        /// <param name="processingPriority">The processing priority.</param>
+        /// <param name="overridePriority">  The override priority.</param>
+        public SerializerMetadata(Type formatType, int processingPriority = 0, int overridePriority = 0)
+            : base(processingPriority, overridePriority)
+        {
+            this.FormatType = formatType;
+        }
+
+        /// <summary>
+        /// Gets the format to use.
+        /// </summary>
+        /// <value>
+        /// The format type.
+        /// </value>
+        public Type FormatType { get; }
+    }
+
 
 ### Common cases for using the composition
 
