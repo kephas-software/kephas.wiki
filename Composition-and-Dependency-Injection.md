@@ -8,10 +8,13 @@ While it is true that the composition (see also Inversion of Control or Dependen
 
 ## The infrastructure
 The infrastructure for composition includes:
-* The interface *IConventionsRegistrar*, which is the contract for registering composition conventions.
-* The interface *IConventionsBuilder*, which is the contract for defining conventions using a fluent API.
-* The interface *ICompositionContainer*, which is the contract for components providing composition hosting.
-* The class *CompositionContainerBuilderBase*, which provides a base implementation for builders of composition containers.
+* *ICompositionContext*: is the contract for composition containers hosting and managing parts.
+* *ICompositionContainerBuilder*: is the contract for components constructing composition containers.
+** *CompositionContainerBuilderBase*: provides a base implementation for builders of composition containers.
+
+* *IConventionsBuilder*: is the contract for components constructing conventions over a fluent API.
+* *IConventionsRegistrar*, which is the contract for applying composition conventions on candidate types.
+
 
 How the composition infrastructure works:
 
