@@ -8,19 +8,19 @@ While it is true that the composition (see also Inversion of Control or Dependen
 
 ## The infrastructure
 The infrastructure for composition includes:
-* *ICompositionContext*: is the contract for composition containers hosting and managing parts.
-* *ICompositionContainerBuilder*: is the contract for components constructing composition containers.
+* *ICompositionContext*: contract for composition containers hosting and managing parts.
+* *ICompositionContainerBuilder*: contract for components constructing composition containers.
   * *CompositionContainerBuilderBase*: provides a base implementation for builders of composition containers.
-
-* *IConventionsBuilder*: is the contract for components constructing conventions over a fluent API.
-* *IConventionsRegistrar*, which is the contract for applying composition conventions on candidate types.
+* *IConventionsBuilder*: contract for components constructing conventions over a fluent API.
+  * *IPartConventionsBuilder*: contract for constructing conventions on parts. Used by the conventions builder.
+    * *IExportConventionsBuilder*: contract for constructing export conventions on parts. Used by the part conventions builder.
+    * *IImportConventionsBuilder*: contract for constructing import conventions on parts. Used by the part conventions builder.
+* *IConventionsRegistrar*: contract for applying composition conventions on candidate types. Used by convention builders to register the conventions.
 
 
 How the composition infrastructure works:
 
 1. All the convention registrars are collected (simply all the classes implementing *IConventionRegistrar*) and then they are invoked to register the conventions.
-
-1. The composition container builder registers the log manager, the configuration manager, and the platform manager with factory export providers.
 
 1. The composition container builder registers all application services [link] according to their metadata provided by the [AppServiceContract] attribute.
 
