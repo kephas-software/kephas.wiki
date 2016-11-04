@@ -16,7 +16,22 @@ The infrastructure for composition includes:
     * *IExportConventionsBuilder*: contract for constructing export conventions on parts. Used by the part conventions builder.
     * *IImportConventionsBuilder*: contract for constructing import conventions on parts. Used by the part conventions builder.
 * *IConventionsRegistrar*: contract for applying composition conventions on candidate types. Used by convention builders to register the conventions.
+* *IExportProvider*: marker interface used solely for collecting the exports providers. It is the responsibility of each specific implementation to handle how these export providers are used.
 
+### Common cases for using the composition
+
+#### Bootstrapping the application
+In this first case, a composition container will be created using a container builder. The resulted container will be registered in the `AmbientServices` by the `AmbientServices` builder.
+
+  var ambientServicesBuilder = new AmbientServicesBuilder();
+  await ambientServicesBuilder
+    .WithNLogManager()
+    .WithNet45AppEnvironment()
+    .WithMefCompositionContainerAsync(); // this line uses the composition builder for MEF
+  var compositionContainer = ambientServicesBuilder.AmbientServices.CompositionContainer;
+
+#### Using the composition container as a service locator
+For this purpose, simply use the GetExport/GetExports methods of the composition container.
 
 How the composition infrastructure works:
 
@@ -29,9 +44,9 @@ How the composition infrastructure works:
 1. And last, the composition container registers itself as the service exporting *ICompositionContainer*.
 
 ### Recommendations:
-* There is no restriction about the number of convention registrars per assembly nor what those registrars should register. However, to keep the things under control, a registrar should not register conventions for components outside the scope of the assembly where it is defined and, also, it is recommended to have one registrar per assembly.
+* There is no restriction about the number of convention registrars per assembly nor what those registrars should register. However, to keep the things under control, it is recommended to have at most one registrar per assembly, except for the cases when the registrar is designed for a broader reach, like the *AppServiceConventionRegistrar* which registers application services.
 * For components participating in composition, if possible, import the required services in the constructor. By using this approach it is clearly defined what is required for the component to function properly and also specific checks may be performed at the constructor level regarding imported services. However, if there are a lot of dependencies, the constructor may not be very appropriate due to an ugly signature, therefore in this case it is acceptable to use either property import or a combination of them.
-* Prefer conventions over attributes. The code becomes clearer and more concise, and the dependencies on specific IoC containers will diminish.
+  * This guideline is hard to follow for classes declaring a lot of dependencies. To not make the constructor bloated with services, use in this case properties. This should be, however, an exception.
 
 ## Part configuration
 ### Composition constructor
@@ -39,8 +54,8 @@ If an application service has only one constructor, this constructor is used for
 
 ## Concrete implementations
 Kephas provides by default only composition contracts and base functionality around this contracts. A concrete implementation should take care of the following:
-* The composition container should export itself as a shared service for the ICompositionContainer contact, so that services requiring the composition container get this service injected. Accessing ambient services (like AmbientServices.Instance.CompositionContainer [link]) makes unit testing very hard.
+* The composition container should export itself as a shared service for the ICompositionContainer contact, so that services requiring the composition container get this service injected. Accessing ambient services (like AmbientServices.Instance.CompositionContainer [link]) in implementations is not appropriate for unit testing.
 * Use a composition container builder derived from the one provided as base, to have access to all the features it provides, including the registration of application services.
 
-### Managed Extensibility Framework (MEF, Microsoft.Composition)
-Kephas provides a composition implementation based on the Managed Extensibility Framework for Windows Store.
+### Managed Extensibility Framework (MEF, System.Composition/Microsoft.Composition)
+Kephas provides a composition implementation based on the Managed Extensibility Framework included in the .NET Standard 1.5.
