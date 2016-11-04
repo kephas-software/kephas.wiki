@@ -22,17 +22,18 @@ The infrastructure for composition includes:
 ### Composition metadata
 Composition metadata is information collected by the composition container about the parts, based on the rules specified in the conventions builder. It is provided as an `IDictionary<string, object>`, but can also be typed, in which case it must be a class providing a constructor accepting a single parameter of the indicated dictionary type. For convenience, Kephas provides the `ExportMetadataBase` type as a base for metadata classes, or the more specialized `AppServiceMetadata` for application services.
 
-
-    /// <summary>
-    /// A serializer metadata.
-    /// </summary>
-    public class SerializerMetadata : AppServiceMetadata
+    public class OperationMetadata : AppServiceMetadata
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SerializerMetadata"/> class.
+        /// The processing priority metadata key.
+        /// </summary>
+        public static readonly string OperationKey = nameof(Operation);
+
+        /// <summary>
+        /// Initializes a new instance of the CalculatorConsole.Operations.OperationMetadata class.
         /// </summary>
         /// <param name="metadata">The metadata.</param>
-        public SerializerMetadata(IDictionary<string, object> metadata)
+        public OperationMetadata(IDictionary<string, object> metadata)
             : base(metadata)
         {
             if (metadata == null)
@@ -40,30 +41,17 @@ Composition metadata is information collected by the composition container about
                 return;
             }
 
-            this.FormatType = (Type)metadata.TryGetValue(nameof(this.FormatType), null);
+            this.Operation = (string)metadata.TryGetValue(OperationKey, string.Empty);
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SerializerMetadata" /> class.
-        /// </summary>
-        /// <param name="formatType">        Type of the format.</param>
-        /// <param name="processingPriority">The processing priority.</param>
-        /// <param name="overridePriority">  The override priority.</param>
-        public SerializerMetadata(Type formatType, int processingPriority = 0, int overridePriority = 0)
-            : base(processingPriority, overridePriority)
-        {
-            this.FormatType = formatType;
-        }
-
-        /// <summary>
-        /// Gets the format to use.
+        /// Gets or sets the operation.
         /// </summary>
         /// <value>
-        /// The format type.
+        /// The operation.
         /// </value>
-        public Type FormatType { get; }
+        public string Operation { get; }
     }
-
 
 ### Common cases for using the composition
 
@@ -84,8 +72,25 @@ When an import (property or constructor parameter) should be instantiated multip
 ##### Importing multiple parts with the same contract type
 Everytime `IEnumerable<>`, `ICollection<>`, or `IList<>` is used as import specification, the composition collects all the services with the indicated contract type and sets the dependency to this enumerated value.
 
-##### Using composition metadata
+##### Consuming composition metadata
 To be able to access metadata, the dependency must be always indicated as `IExportFactory<IPart, Metadata>`, either as such or as the item type in one of the `IEnumerable<>`, `ICollection<>`, or `IList<>` interfaces.
+
+    // See the OperationMetadata class above for its definition
+
+    public class Calculator : ICalculator
+    {
+        private readonly IParser parser;
+
+        public Calculator(ICollection<IExportFactory<IOperation, OperationMetadata>> operationFactories, IParser parser)
+        {
+            this.parser = parser;
+            this.OperationsDictionary = operationFactories.ToDictionary(
+                e => e.Metadata.Operation,
+                e => e.CreateExport().Value);
+        }
+
+        public IDictionary<string, IOperation> OperationsDictionary { get; }
+    }
 
 #### Bootstrapping the application
 In this case, a composition container will be created using a container builder. The resulted container will be registered in the `AmbientServices` by the `AmbientServices` builder.
