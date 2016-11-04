@@ -183,7 +183,7 @@ An example of a custom conventions registrar is provided below:
 
 1. The composition container is built using the provided conventions.
 
-1. And last, the composition container registers itself as the service exporting *ICompositionContainer*.
+1. And last, the composition container registers itself as the service exporting *ICompositionContext*.
 
 ### Recommendations:
 * There is no restriction about the number of convention registrars per assembly nor what those registrars should register. However, to keep the things under control, it is recommended to have at most one registrar per assembly, except for the cases when the registrar is designed for a broader reach, like the *AppServiceConventionRegistrar* which registers application services.
@@ -198,7 +198,7 @@ If an application service has only one constructor, this constructor is used for
 When implementing application services, there is no need to use the `[Import]` or `[ImportMany]` attributes, the services dependencies are automatically identified based on the service contract and automatically registered for import.
 
 ## Concrete implementations
-Kephas provides by default only composition contracts and base functionality around this contracts. A concrete implementation should take care of the following:
+Kephas provides by default only composition contracts and base functionality around these contracts. A concrete implementation should take care of the following:
 * The composition container should export itself as a shared service for the ICompositionContainer contact, so that services requiring the composition container get this service injected. Accessing ambient services (like AmbientServices.Instance.CompositionContainer [link]) in implementations is not appropriate for unit testing.
 * Use a composition container builder derived from the one provided as base, to have access to all the features it provides, including the registration of application services.
 
