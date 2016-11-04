@@ -20,8 +20,17 @@ The infrastructure for composition includes:
 
 ### Common cases for using the composition
 
+#### Implementing composable components
+This is the most common case, when a component is included in the composition through exporting it and, optionally, importing other composable parts.
+
+Guidelines:
+* The component should be exported only by the means of conventions, not explicitly.
+* The component should import other parts also only by the means of conventions.
+
+> Note: The registration of [[application services|Application-Services]] provides a clean and seamless definition of composable components.
+
 #### Bootstrapping the application
-In this first case, a composition container will be created using a container builder. The resulted container will be registered in the `AmbientServices` by the `AmbientServices` builder.
+In this case, a composition container will be created using a container builder. The resulted container will be registered in the `AmbientServices` by the `AmbientServices` builder.
 
     var ambientServicesBuilder = new AmbientServicesBuilder();
     await ambientServicesBuilder
