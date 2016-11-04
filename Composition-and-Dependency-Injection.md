@@ -18,6 +18,9 @@ The infrastructure for composition includes:
 * *IConventionsRegistrar*: contract for applying composition conventions on candidate types. Used by convention builders to register the conventions.
 * *IExportProvider*: marker interface used solely for collecting the exports providers. It is the responsibility of each specific implementation to handle how these export providers are used.
 
+### Composition metadata
+[TODO]
+
 ### Common cases for using the composition
 
 #### Implementing composable components
@@ -28,6 +31,17 @@ Guidelines:
 * The component should import other parts also only by the means of conventions.
 
 > Note: The registration of [[application services|Application-Services]] provides a clean and seamless definition of composable components.
+
+##### Importing part as factory
+When an import (property or constructor parameter) should be instantiated multiple times, import it as `IExportFactory<IPart>`. Using `CreateExport().Value`, the dependency is instantiated and composed lazily.
+
+> Caution: if the part is exported as *shared*, then `CreateExport().Value` will return always the same instance.
+
+##### Importing multiple parts with the same contract type
+Everytime `IEnumerable<>`, `ICollection<>`, or `IList<>` is used as import specification, the composition collects all the services with the indicated contract type and sets the dependency to this enumerated value.
+
+##### Using composition metadata
+To be able to access metadata, the dependency must be always indicated as `IExportFactory<IPart, Metadata>`, either as such or as the item type in one of the `IEnumerable<>`, `ICollection<>`, or `IList<>` interfaces.
 
 #### Bootstrapping the application
 In this case, a composition container will be created using a container builder. The resulted container will be registered in the `AmbientServices` by the `AmbientServices` builder.
