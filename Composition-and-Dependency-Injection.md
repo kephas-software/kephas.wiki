@@ -31,7 +31,11 @@ In this first case, a composition container will be created using a container bu
     var compositionContainer = ambientServicesBuilder.AmbientServices.CompositionContainer;
 
 #### Using the composition container as a service locator
-For this purpose, simply use the GetExport/GetExports methods of the composition container.
+For this purpose, simply use the `GetExport`/`GetExports` methods of the composition container. This is however not recommended, because it is hidden in the implementation and is not visible that the component is depending upon the requested service.
+
+One use case when this is necessary is, when bootstrapping, the application bootstrapper is retrieved to start the application.
+
+    var appBootstrapper = compositionContainer.GetExport<IAppBootstrapper>();
 
 How the composition infrastructure works:
 
