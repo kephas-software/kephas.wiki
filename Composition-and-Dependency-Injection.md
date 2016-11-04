@@ -23,12 +23,12 @@ The infrastructure for composition includes:
 #### Bootstrapping the application
 In this first case, a composition container will be created using a container builder. The resulted container will be registered in the `AmbientServices` by the `AmbientServices` builder.
 
-  var ambientServicesBuilder = new AmbientServicesBuilder();
-  await ambientServicesBuilder
-    .WithNLogManager()
-    .WithNet45AppEnvironment()
-    .WithMefCompositionContainerAsync(); // this line uses the composition builder for MEF
-  var compositionContainer = ambientServicesBuilder.AmbientServices.CompositionContainer;
+    var ambientServicesBuilder = new AmbientServicesBuilder();
+    await ambientServicesBuilder
+      .WithNLogManager()
+      .WithNet45AppEnvironment()
+      .WithMefCompositionContainerAsync(); // this line uses the composition builder for MEF
+    var compositionContainer = ambientServicesBuilder.AmbientServices.CompositionContainer;
 
 #### Using the composition container as a service locator
 For this purpose, simply use the GetExport/GetExports methods of the composition container.
