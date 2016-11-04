@@ -88,11 +88,35 @@ If a component is declared as **scope shared**, it can be accessed **only within
         }
     }
 
+### Convention registrars
+The convention registrar for application services provided by Kephas is the `AttributedAppServiceConventionsRegistrar`, which registers the conventions for services. If this does not fulfill the application needs, custom registrars may be defined - they must implement `IConventionsRegistrar` interface.
+
+An example of a custom conventions registrar is provided below:
+
+    public interface ICalculator
+    {
+    }
+
+    public class CalculatorConventionsRegistrar : IConventionsRegistrar
+    {
+        public void RegisterConventions(IConventionsBuilder builder, IEnumerable<TypeInfo> candidateTypes)
+        {
+            builder
+                .ForTypesDerivedFrom(typeof(ICalculator))
+                .Export(
+                    b => b.AsContractType(typeof(ICalculator))
+                          .AddMetadata("type", t => t.Name.StartsWith("Scientific") ? "Scientific" : "Classical"))
+                .Shared();
+        }
+    }
+
+    public class ScientificCalculator : ICalculator { }
+
+    public class StandardCalculator : ICalculator { }
+
 ### How the composition infrastructure works:
 
 1. All the convention registrars are collected (simply all the classes implementing *IConventionRegistrar*) and then they are invoked to register the conventions.
-
-1. The composition container builder registers all application services [link] according to their metadata provided by the [AppServiceContract] attribute.
 
 1. The composition container is built using the provided conventions.
 
@@ -106,6 +130,9 @@ If a component is declared as **scope shared**, it can be accessed **only within
 ## Part configuration
 ### Composition constructor
 If an application service has only one constructor, this constructor is used for composition. If multiple constructors are defined, the constructor annotated with `[CompositionConstructor]` is used.
+
+### Service configuration
+When implementing application services, there is no need to use the `[Import]` or `[ImportMany]` attributes, the services dependencies are automatically identified based on the service contract and automatically registered for import.
 
 ## Concrete implementations
 Kephas provides by default only composition contracts and base functionality around this contracts. A concrete implementation should take care of the following:
