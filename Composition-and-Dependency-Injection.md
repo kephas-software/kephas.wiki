@@ -54,6 +54,7 @@ If a component is declared as **scope shared**, it can be accessed **only within
     public static class ScopeNames
     {
         public const string User = "user";
+        public const string Role = "role";
     }
 
     [ScopeSharedAppServiceContract(ScopeNames.User)]
@@ -70,8 +71,13 @@ If a component is declared as **scope shared**, it can be accessed **only within
 
         public void CreateGame()
         {
-            var scopedContainer = this.container.CreateScopedContext(ScopeNames.User);
-            var game = scopedContainer.GetExport<IGame>()
+            var failedGame = this.container.GetExport<IGame>()    // this call will fail
+            var userScopedContainer = this.container.CreateScopedContext(ScopeNames.User);
+            var game = userScopedContainer.GetExport<IGame>()         // this will be ok, same scope
+            var roleScopedContainer = this.container.CreateScopedContext(ScopeNames.Role);
+            var failedRoleGame = roleScopedContainer.GetExport<IGame>()    // this call will fail, too, it is another scope.
+            var userScopedWithinRoleScopedContainer = roleScopedContainer.CreateScopedContext(ScopeNames.User);
+            var anotherGame = userScopedWithinRoleScopedContainer.GetExport<IGame>()    // this will be ok, too
         }
     }
 
