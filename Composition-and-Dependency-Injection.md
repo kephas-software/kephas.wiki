@@ -46,7 +46,36 @@ One use case when this is necessary is, when bootstrapping, the application boot
 
     var appBootstrapper = compositionContainer.GetExport<IAppBootstrapper>();
 
-How the composition infrastructure works:
+#### Creating scoped contexts
+If a component is declared as **scope shared**, it can be accessed **only within a scope with the same name as it was declared**. To create a scoped context, invoke the `CreateScopedContext(scopeName)` of the composition container. This will create a container with the provided scope, and in this scope the shared scoped components may be accessed.
+
+##### Example
+
+    public static class ScopeNames
+    {
+        public const string User = "user";
+    }
+
+    [ScopeSharedAppServiceContract(ScopeNames.User)]
+    public interface IGame
+    {
+    }
+
+    public class GameManager 
+    {
+        public GameManager(ICompositionContext container)
+        {
+            this.container = container;
+        }
+
+        public void CreateGame()
+        {
+            var scopedContainer = this.container.CreateScopedContext(ScopeNames.User);
+            var game = scopedContainer.GetExport<IGame>()
+        }
+    }
+
+### How the composition infrastructure works:
 
 1. All the convention registrars are collected (simply all the classes implementing *IConventionRegistrar*) and then they are invoked to register the conventions.
 
