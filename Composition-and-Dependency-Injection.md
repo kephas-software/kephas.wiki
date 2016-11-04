@@ -71,13 +71,20 @@ If a component is declared as **scope shared**, it can be accessed **only within
 
         public void CreateGame()
         {
-            var failedGame = this.container.GetExport<IGame>()    // this call will fail
+            // this call will fail, no user scope.
+            var failedGame = this.container.GetExport<IGame>();
+            
+            // this will be ok, same scope
             var userScopedContainer = this.container.CreateScopedContext(ScopeNames.User);
-            var game = userScopedContainer.GetExport<IGame>()         // this will be ok, same scope
+            var game = userScopedContainer.GetExport<IGame>();
+
+            // this call will fail, too, it is another scope.
             var roleScopedContainer = this.container.CreateScopedContext(ScopeNames.Role);
-            var failedRoleGame = roleScopedContainer.GetExport<IGame>()    // this call will fail, too, it is another scope.
+            var failedRoleGame = roleScopedContainer.GetExport<IGame>();
+
+            // this will be ok, too.
             var userScopedWithinRoleScopedContainer = roleScopedContainer.CreateScopedContext(ScopeNames.User);
-            var anotherGame = userScopedWithinRoleScopedContainer.GetExport<IGame>()    // this will be ok, too
+            var anotherGame = userScopedWithinRoleScopedContainer.GetExport<IGame>();
         }
     }
 
