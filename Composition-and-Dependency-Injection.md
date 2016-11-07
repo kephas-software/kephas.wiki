@@ -164,7 +164,7 @@ An example of a custom conventions registrar is provided below:
 
 ### How the composition infrastructure works:
 
-1. All the convention registrars are collected (simply all the classes implementing *IConventionRegistrar*) and then they are invoked to register the conventions.
+1. All the convention registrars are collected (simply all the classes implementing *IConventionsRegistrar*) and then they are invoked to register the conventions.
 
 1. The composition container is built using the provided conventions.
 
