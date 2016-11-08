@@ -55,6 +55,21 @@ A ready-to-use expando class is `Expando`. Upon initialization, a flag controls 
     dynPerson.IsOld = true;
     Assert.IsTrue(person["IsOld"]);
 
+#### Expose non-dynamic objects as dynamic
+
+    public class Contact
+    {
+        public string Name { get; set; }
+    }
+
+    //...
+    
+    var contact = new Contact();
+    dynamic dynContact = new Expando(contact);
+
+    dynContact.Name = "John";
+    Assert.AreEqual("John", contact.Name);
+
 ## Usage
 Expandos can be sucessfully used where a dynamic context is useful. Examples:
 * Context objects, used to provide information about the current execution context, passed along the execution flow.
