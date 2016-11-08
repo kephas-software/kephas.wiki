@@ -4,10 +4,12 @@
 
 [Dynamic expandable objects](Dynamic-expandable-objects-(expandos))
 
+[Composition/Dependency Injection](Composition-and-Dependency-Injection)
+
+[Logging](Logging)
+
 [Application Services](Application-Services)
 
 [Application Environment and Bootstrapping](Application-Environment-and-Bootstrapping)
-
-[Composition/Dependency Injection](Composition-and-Dependency-Injection)
 
 [Multidimensional Model](Multidimensional-Model)
