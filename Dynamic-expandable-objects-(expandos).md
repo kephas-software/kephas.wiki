@@ -24,12 +24,36 @@ To inherit from an `ExpandoBase`, the following methods must be overridden:
 ## `Expando`
 A ready-to-use expando class is `Expando`. Upon initialization, a flag controls how the internal dictionary is used: thread safe or not.
 
-### Example
+### Examples
+
+#### Plain expando
 
     dynamic expando = new Expando();
 
     expando.Property = "value";
     Assert.AreEqual("value", expando.Property);
+
+#### Access over API, dynamic, or indexer
+
+    public class Person : Expando
+    {
+        public int Age { get; set; }
+    }
+
+    //...
+    
+    var person = new Person();
+    person.Age = 30;     // the age is set through the class API
+
+    dynamic dynPerson = person;
+    dynPerson.Age = 23;  // the age is set through the dynamic features
+    Assert.AreEqual(23, person.Age);
+
+    person["Age"] = 40;
+    Assert.AreEqual(40, person.Age);
+
+    dynPerson.IsOld = true;
+    Assert.IsTrue(person["IsOld"]);
 
 ## Usage
 Expandos can be sucessfully used where a dynamic context is useful. Examples:
