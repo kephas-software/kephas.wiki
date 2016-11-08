@@ -47,7 +47,7 @@ By default, there is no application manifest service provided by the framework, 
 * Instancing: **singleton (shared)**
 * Mode: **single**
 
-> Remarks: the application manifest is also an [[Dynamic-expandable-objects-(expandos)#the-iexpando-interface|expando]], so it is possible to add dynamic properties to it at runtime.
+> Remarks: the application manifest is also an [[expando|Dynamic-expandable-objects-(expandos)#the-iexpando-interface]], so it is possible to add dynamic properties to it at runtime.
 
 ## Application bootstrapping
 
