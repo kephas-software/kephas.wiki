@@ -6,7 +6,7 @@
 
 [Application Services](Application-Services)
 
-[Application Environment](Application-Environment)
+[Application Environment and Bootstrapping](Application-Environment)
 
 [Composition/Dependency Injection](Composition-and-Dependency-Injection)
 
