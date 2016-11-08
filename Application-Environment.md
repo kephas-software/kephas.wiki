@@ -2,13 +2,21 @@ Applications typically need some environment around them, acting like a root for
 
 ## Ambient services
 
-The ``AmbientServices`` class is the root container of application services. A real world application will have one single instance from which all the application services can be accessed.
+The ambient services are services used at the topmost level in the application. They are first initialized upon application startup, and are accessible through the `IAmbientServices` service contract. ``AmbientServices`` class is the default implementation of this contract. A real world application will have one single instance from which all the application services can be accessed.
 
 * Service contract: **IAmbientServices**
 * Instancing: **singleton (shared)**
 * Mode: **single**
 
 > For classes not participating in composition, as well as for static context, the ambient services are accessible through ``AmbientServices.Instance`` static property. However, due to the very nature of static members, accessing this property is strongly discouraged, instead the ambient services should be injected through composition.
+
+The `IAmbientServices` interface provides the following methods:
+* `GetService(serviceType: Type): object`: gets the service registered with the provided type.
+* `RegisterService(serviceType: Type, service: object)`: registers the service with the provided service type.
+
+Inherited functionality:
+* Inherits from the .NET's `IServiceProvider` (where the `GetService` is defined).
+* Is an [[Expando|expando]] object, so that, at runtime, apart from registering services, additional properties may be attached to it on the fly.
 
 ## Ambient services builder
 
