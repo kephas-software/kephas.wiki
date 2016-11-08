@@ -11,3 +11,27 @@ Dynamic expandable objects implement the `IExpando` interface, which is an abstr
 
 Additionally, it has the following properties:
 * `this[key: string]: object` indexer, which allows accessing the properties by their names.
+
+## `ExpandoBase`
+Kephas provides through `ExpandoBase` a base implementation for expando objects. Objects inheriting from an `ExpandoBase` can be used either as a standalone object, or can wrap an existing instance and expose it as a dynamic object.
+
+### Inheritance guidelines
+To inherit from an `ExpandoBase`, the following methods must be overridden:
+* `TryGetDictionaryValue(key: string, out value: object): boolean`: Attempts to get the dictionary value from the given data.
+* `TrySetDictionaryValue(key: string, value: object, addIfNonExisting: boolean): boolean`: Attempts to set the gived data in the dictionary.
+* `IEnumerable<KeyValuePair<string, object>> GetDictionaryEntries()`: Gets the dictionary entries.
+
+## `Expando`
+A ready-to-use expando class is `Expando`. Upon initialization, a flag controls how the internal dictionary is used: thread safe or not.
+
+### Example
+
+    dynamic expando = new Expando();
+
+    expando.Property = "value";
+    Assert.AreEqual("value", expando.Property);
+
+## Usage
+Expandos can be sucessfully used where a dynamic context is useful. Examples:
+* Context objects, used to provide information about the current execution context, passed along the execution flow.
+* Metadata objects, used to provide meta information about entities and other artifacts.
