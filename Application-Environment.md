@@ -36,7 +36,7 @@ Example:
 
 ## Application manifest
 
-The application manifest is a service providing information about the application being currently executed.
+The application manifest is a shared application service providing information about the application being currently executed.
 
 * *AppId*: provides the application ID. This information could be used to identify the application within a microservices federation.
 * *AppVersion*: provides the application version.
@@ -46,6 +46,8 @@ By default, there is no application manifest service provided by the framework, 
 * Service contract: **IAppManifest**
 * Instancing: **singleton (shared)**
 * Mode: **single**
+
+> Remarks: the application manifest is also an [[Dynamic-expandable-objects-(expandos)#the-iexpando-interface|expando]], so it is possible to add dynamic properties to it at runtime.
 
 ## Application bootstrapping
 
