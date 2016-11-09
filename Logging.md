@@ -43,7 +43,7 @@ Composable components should just import the logger either through the construct
     }
 
 ### Non-composable components and static classes
-Non-composable components and static classes should use the extension method ambientServices.GetLogger() to get the logger for their type.
+Non-composable components and static classes should use the extension method ``ambientServices.GetLogger<TypeToLog>()`` to get the logger for their type.
 
 #### Example
 
