@@ -22,6 +22,7 @@ The infrastructure for composition includes:
 ### Composition metadata
 Composition metadata is information collected by the composition container about the parts, based on the rules specified in the conventions builder. It is provided as an `IDictionary<string, object>`, but can also be typed, in which case it must be a class providing a constructor accepting a single parameter of the indicated dictionary type. For convenience, Kephas provides the `ExportMetadataBase` type as a base for metadata classes, or the more specialized `AppServiceMetadata` for application services.
 
+```C#
     public class OperationMetadata : AppServiceMetadata
     {
         public OperationMetadata(IDictionary<string, object> metadata)
@@ -37,6 +38,7 @@ Composition metadata is information collected by the composition container about
 
         public string Operation { get; }
     }
+```
 
 ### Common cases for using the composition
 
@@ -60,6 +62,7 @@ Everytime `IEnumerable<>`, `ICollection<>`, or `IList<>` is used as import speci
 ##### Consuming composition metadata
 To be able to access metadata, the dependency must be always indicated as `IExportFactory<IPart, Metadata>`, either as such or as the item type in one of the `IEnumerable<>`, `ICollection<>`, or `IList<>` interfaces.
 
+```C#
     // See the OperationMetadata class above for its definition
 
     public class Calculator : ICalculator
@@ -76,29 +79,35 @@ To be able to access metadata, the dependency must be always indicated as `IExpo
 
         public IDictionary<string, IOperation> OperationsDictionary { get; }
     }
+```
 
 #### Bootstrapping the application
 In this case, a composition container will be created using a container builder. The resulted container will be registered in the `AmbientServices` by the `AmbientServices` builder.
 
+```C#
     var ambientServicesBuilder = new AmbientServicesBuilder();
     await ambientServicesBuilder
       .WithNLogManager()
       .WithNet45AppEnvironment()
       .WithMefCompositionContainerAsync(); // this line uses the composition builder for MEF
     var compositionContainer = ambientServicesBuilder.AmbientServices.CompositionContainer;
+```
 
 #### Using the composition container as a service locator
 For this purpose, simply use the `GetExport`/`GetExports` methods of the composition container. This is however not recommended, because it is hidden in the implementation and is not visible that the component is depending upon the requested service.
 
 One use case when this is necessary is, when bootstrapping, the application bootstrapper is retrieved to start the application.
 
+```C#
     var appBootstrapper = compositionContainer.GetExport<IAppBootstrapper>();
+```
 
 #### Creating scoped contexts
 If a component is declared as **scope shared**, it can be accessed **only within a scope with the same name as it was declared**. To create a scoped context, invoke the `CreateScopedContext(scopeName)` of the composition container. This will create a container with the provided scope, and in this scope the shared scoped components may be accessed.
 
 ##### Example
 
+```C#
     public static class ScopeNames
     {
         public const string User = "user";
@@ -135,12 +144,14 @@ If a component is declared as **scope shared**, it can be accessed **only within
             var anotherGame = userScopedWithinRoleScopedContainer.GetExport<IGame>();
         }
     }
+```
 
 ### Convention registrars
 The convention registrar for application services provided by Kephas is the `AttributedAppServiceConventionsRegistrar`, which registers the conventions for services. If this does not fulfill the application needs, custom registrars may be defined - they must implement `IConventionsRegistrar` interface.
 
 An example of a custom conventions registrar is provided below:
 
+```C#
     public interface ICalculator
     {
     }
@@ -161,6 +172,7 @@ An example of a custom conventions registrar is provided below:
     public class ScientificCalculator : ICalculator { }
 
     public class StandardCalculator : ICalculator { }
+```
 
 ### How the composition infrastructure works:
 
@@ -188,4 +200,4 @@ Kephas provides by default only composition contracts and base functionality aro
 * Use a composition container builder derived from the one provided as base, to have access to all the features it provides, including the registration of application services.
 
 ### Managed Extensibility Framework (MEF, System.Composition/Microsoft.Composition)
-Kephas provides a composition implementation based on the Managed Extensibility Framework included in the .NET Standard 1.5.
+Kephas provides a dependency injection [[implementation based on the Managed Extensibility Framework|Platform-specific:-MEF-aka-System.Composition]] included in the .NET Standard 1.5.
