@@ -14,7 +14,7 @@ This builder class is used to adapt the NLog manager and expose the implemented 
 
 ## The NLogAmbientServicesBuilderExtensions
 
-This static class provides convenience methods for initializing the logging infrastructure in the [[ambient services]].
+This static class provides convenience methods for initializing the logging infrastructure in the [[ambient services|Application-Environment-and-Bootstrapping#ambient-services]].
 
 ### Example
 
