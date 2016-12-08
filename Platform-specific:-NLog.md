@@ -18,7 +18,7 @@ This static class provides convenience methods for initializing the logging infr
 
 ### Example
 
-<pre><code class="JavaScript">
+```C#
     var ambientServicesBuilder = new AmbientServicesBuilder().WithNLogManager();
     var myClassLogger = ambientServicesBuilder.AmbientServices.LogManager.GetLogger<MyClass>();
-</code></pre>
+```
