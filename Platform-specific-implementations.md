@@ -12,5 +12,5 @@ Kephas provides in the first place a level of abstraction over consecrated funct
 
 ## Application Runtime
 
-* .NET 4.6 platform
+* [[.NET 4.6 platform|Platform-specific:-.NET-4.6-onwards]]
 * .NET Standard 1.4 platform
