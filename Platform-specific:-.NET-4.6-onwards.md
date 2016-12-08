@@ -26,14 +26,17 @@ This static class provides convenience methods for initializing the [[foundation
 
 ### Example
 
+```C#
     // the runtime is initialized with all the assemblies found in the root application folder filtered by the given condition,
     // in this case all assemblies which have the name starting with "MyApp."
     var ambientServicesBuilder = new AmbientServicesBuilder()
                                        .WithNet45AppRuntime(n => n.Name.StartsWith("Kephas.") || n.Name.StartsWith("MyApp."));
     var myClassLogger = ambientServicesBuilder.AmbientServices.LogManager.GetLogger<MyClass>();
+```
 
 ### Example for unit testing/code generation
 
+```C#
     // the runtime is initialized with all the assemblies found at the location specified by the given setting.
     // in this particular case we need to load the assemblies for the client model found at given location
     // so that the tool can generate the respective TypeScript entities.
@@ -44,3 +47,4 @@ This static class provides convenience methods for initializing the [[foundation
             .WithDebugLogManager()
             .WithNet45AppRuntime(n => n.Name.StartsWith("Kephas.") || n.Name.StartsWith("MyApp."), GetSetting(App.TypeScriptGeneratedDtoAppLocationSetting))
             .WithMefCompositionContainerAsync().PreserveThreadContext();
+```
