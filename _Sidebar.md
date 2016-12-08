@@ -14,4 +14,6 @@
 
 [Platform specific implementations](Platform-specific-implementations)
 
+[Working with data](Working-with-data)
+
 [Multidimensional Model](Multidimensional-Model)
