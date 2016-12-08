@@ -2,7 +2,7 @@ Kephas provides in the first place a level of abstraction over consecrated funct
 
 ## Logging infrastructure
 
-* NLog implementation.
+* [[NLog implementation|Platform-specific:-NLog]].
 
 * Log4Net implementation.
 
