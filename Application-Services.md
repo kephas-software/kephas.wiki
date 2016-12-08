@@ -46,6 +46,7 @@ The dependency injection is the recommended way of consuming services, either in
 
 There are cases when only the composition context is known and, starting from it, some services need to be consumed. In this case, the composition context's `GetExport` or `GetExports` methods may be used. Such cases are static contexts or class' code not included in composition.
 
+```C#
     // This class is instantiated outside the reach of the composition. 
     // In fact, as a web application entry point, it must initialize the composition context.
     public class Startup
@@ -74,6 +75,7 @@ There are cases when only the composition context is known and, starting from it
             return ambientServicesBuilder.AmbientServices;
         }
     }
+```
 
 > This is not a recommended approach because the methods using service location are not easily testable. Additionally, because the dependency is "hidden" in code, no automatic tools can be used to identify the dependency and use it for code analysis and refactoring purposes.
 
@@ -98,11 +100,13 @@ There are cases when for the same service contract multiple service implementati
 
 Example: 
 
+```C#
     [AppServiceContract(AllowMultiple = true)]
     public interface IConverter<TSource, TTarget>
     {
         ConversionResult Convert(TSource source, TTarget target);
     }
+```
 
 > Generic application service contracts allow multiple registrations by default, because it is expected that multiple services will be defined with different actual generic type parameters.
 
@@ -117,6 +121,7 @@ The following conventions are applied:
 
 Example:
 
+```C#
     // This is the attribute providing the metadata
     public class OperationAttribute : Attribute, IMetadataValue<string>
     {
@@ -172,6 +177,7 @@ Example:
             return operation.Compute(parsedOperation.Item1, parsedOperation.Item3);
         }
     }
+```
 
 #### Built-in metadata attributes
 The metadata attributes indicated below are handled automatically by the infrastructure and do not need to be specified by the service implementations.
@@ -193,6 +199,7 @@ The accepted values are **Lowest**, **Low**, **BelowNormal**, **Normal** (defaul
 
 Example:
 
+```C#
     /// <summary>
     /// Application service for processing requests.
     /// </summary>
@@ -227,12 +234,14 @@ Example:
     {
         //...
     }
+```
 
 ### Processing priority
 When importing services in multiple mode, sometimes it is needed to sort these services to provide a logical order of invoking their functionality. Such a case may be a list of converters between two types, where they must be applied in a particular order.
 
 Example:
 
+```C#
     [ScopeSharedAppServiceContract(Scopes.AuthenticatedScope, AllowMultiple = true, ContractType = typeof(IConverter))]
     public interface IConverter<in TSourceType, in TTargetType> : IConverter
         where TSourceType : class
@@ -270,6 +279,7 @@ Example:
                               select b.CreateExport().Value).ToList();
         }
     }
+```
 
 > Please read also the section related to the generic service contracts to learn about the metadata collected from the generic parameters.
 
@@ -284,6 +294,7 @@ When exposing generic application service contracts, Kephas will export the part
 
 Example:
 
+```C#
     /// <summary>
     /// Application service for handling requests.
     /// </summary>
@@ -314,6 +325,7 @@ Example:
 		
         //...
     }
+```
 
 ### Generic service contract with non-generic exported contract type
 
@@ -321,6 +333,7 @@ Generic service contracts may be declared with a contract type different than th
  
 Example:
 
+```C#
     /// <summary>
     /// Application service for request processing interception.
     /// </summary>
@@ -364,9 +377,11 @@ Example:
         /// </summary>
         public Type RequestType { get; }
     }
+```
 
 Consuming such services is pretty straightforward:
 
+```C#
     public class RequestProcessor : IRequestProcessor
     {
         public RequestProcessor(ICollection<IExportFactory<IRequestProcessingFilter, RequestProcessingFilterMetadata>> filterFactories)
@@ -385,6 +400,7 @@ Consuming such services is pretty straightforward:
             filter?.Apply();
         }
     }
+```
 
 In the example above, the request processing filters are exported using the non-generic `IRequestProcessingFilter` contract type, so that all of them can be collected by the composition using the non-generic contract, and later decisions may be taken based on the generic type metadata.
 
@@ -400,6 +416,7 @@ A special kind of generic service contracts are open generic exported contracts.
 
 Example:
 
+```C#
     /// <summary>
     /// Defines a service contract for a logger associated to a specific service.
     /// </summary>
@@ -427,6 +444,7 @@ Example:
         /// </summary>
         public ILogger<RuntimeModelInfoProvider> Logger { get; set; }
     }
+```
 
 ## Service behaviors
 [TODO]
