@@ -24,6 +24,7 @@ The ``AmbientServicesBuilder`` is the class used for initializing the ambient se
 
 Example:
 
+```C#
     var ambientServicesBuilder = new AmbientServicesBuilder();
     await ambientServicesBuilder
             .WithNLogManager()
@@ -33,6 +34,7 @@ Example:
     var compositionContainer = ambientServicesBuilder.AmbientServices.CompositionContainer;
     var appBootstrapper = compositionContainer.GetExport<IAppBootstrapper>();
     await appBootstrapper.StartAsync(new AppContext());
+```
 
 ## Application manifest
 
