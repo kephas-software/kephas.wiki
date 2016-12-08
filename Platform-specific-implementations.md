@@ -8,7 +8,7 @@ Kephas provides in the first place a level of abstraction over consecrated funct
 
 ## Composition/Dependency Injection
 
-* Managed Extensibility Framework (MEF)
+* [[Managed Extensibility Framework (MEF)|Platform-specific:-MEF-aka-System.Composition]]
 
 ## Application Runtime
 
