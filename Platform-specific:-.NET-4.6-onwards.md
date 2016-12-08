@@ -2,7 +2,7 @@
 
 The .NET 4.6 platform brings a specific implementation to the infrastructure needed for the runtime.
 
-> Remarks: this applies also to the compatible Mono framework (from v. 4.6 onwards).
+> Remarks: this applies also to the compatible Mono framework (from version 4.6 onwards).
 
 ## The Net46AssemblyLoader class
 
