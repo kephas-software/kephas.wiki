@@ -25,6 +25,7 @@ The dependency injection is the recommended way of consuming services, either in
 
 > By design, the composition infrastructure does not require any attributes to be placed on the imports, because it can infer which parameters or attributes need to be imported by their respective type. The single requirement is for the types to be registered as service contracts.
 
+```C#
     public class DefaultModelSpaceProvider : IModelSpaceProvider
     {
         // A collection of services imported through the class constructor.
@@ -39,6 +40,7 @@ The dependency injection is the recommended way of consuming services, either in
         //...
 		
     }
+```
 	
 ### Service location
 
