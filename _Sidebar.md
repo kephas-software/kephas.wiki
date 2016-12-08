@@ -12,4 +12,6 @@
 
 [Application Environment and Bootstrapping](Application-Environment-and-Bootstrapping)
 
+[Platform specific implementations](Platform-specific-implementations)
+
 [Multidimensional Model](Multidimensional-Model)
