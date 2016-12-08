@@ -37,7 +37,7 @@ This static class provides convenience methods for initializing the [[foundation
     // the runtime is initialized with all the assemblies found at the location specified by the given setting.
     // in this particular case we need to load the assemblies for the client model found at given location
     // so that the tool can generate the respective TypeScript entities.
-    // the ambient services passed in the builder constructor ensures that not the global ambient services are initialized,
+    // the ambient services passed in to the builder constructor ensures that not the global ambient services are initialized,
     // but the indicated ones.
     var ambientServicesBuilder = await
         new AmbientServicesBuilder(new AmbientServices())
