@@ -20,9 +20,11 @@ Inherited functionality:
 
 ## Ambient services builder
 
-The ``AmbientServicesBuilder`` is the class used for initializing the ambient services. If the ``AmbientServices`` instance is provided in the constructor, that instance is configured, otherwise the ``AmbientServices.Instance`` is used.
+The ``AmbientServicesBuilder`` is the class used for initializing the ambient services. If the ``AmbientServices`` instance is provided in the constructor, that instance is configured, otherwise the global ``AmbientServices.Instance`` is used.
 
-Example:
+> Important: using local ambient services is very handy especially in unit testing, or any other scenario where isolated ambient services are required.
+
+### Example of initializing the global instance of ambient services
 
 ```C#
     var ambientServicesBuilder = new AmbientServicesBuilder();
@@ -34,6 +36,18 @@ Example:
     var compositionContainer = ambientServicesBuilder.AmbientServices.CompositionContainer;
     var appBootstrapper = compositionContainer.GetExport<IAppBootstrapper>();
     await appBootstrapper.StartAsync(new AppContext());
+```
+
+### Example of initializing a local instance of ambient services
+
+```C#
+    var ambientServicesBuilder = new AmbientServicesBuilder(new AmbientServices());
+    await ambientServicesBuilder
+            .WithNLogManager()
+            .WithNet45AppEnvironment()
+            .WithMefCompositionContainerAsync();
+
+    var localAmbientServices = ambientServicesBuilder.AmbientServices;
 ```
 
 ## Application manifest
