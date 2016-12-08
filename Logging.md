@@ -28,6 +28,7 @@ Composable components should just import the logger either through the construct
 
 #### Example
 
+```C#
     [SharedAppServiceContract]
     public interface IModelContainer
     {
@@ -41,12 +42,14 @@ Composable components should just import the logger either through the construct
         /// </summary>
         public ILogger<ModelContainer> Logger { get; set; }
     }
+```
 
 ### Non-composable components and static classes
 Non-composable components and static classes should use the extension method ``ambientServices.GetLogger<TypeToLog>()`` to get the logger for their type.
 
 #### Example
 
+```C#
     public static class ReflectionHelper
     {
         /// <summary>
@@ -56,5 +59,6 @@ Non-composable components and static classes should use the extension method ``a
 	
         //...
     }
+```
 
 > Caution: Make sure that at the time of calling GetLogger, the ambient services are properly initialized with the desired log manager, otherwise a logger doing nothing will be provided.
