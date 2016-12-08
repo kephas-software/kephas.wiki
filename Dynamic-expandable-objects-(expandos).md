@@ -28,13 +28,16 @@ A ready-to-use expando class is `Expando`. Upon initialization, a flag controls 
 
 #### Plain expando
 
+```C#
     dynamic expando = new Expando();
 
     expando.Property = "value";
     Assert.AreEqual("value", expando.Property);
+```
 
 #### Access over API, dynamic, or indexer
 
+```C#
     public class Person : Expando
     {
         public int Age { get; set; }
@@ -54,9 +57,11 @@ A ready-to-use expando class is `Expando`. Upon initialization, a flag controls 
 
     dynPerson.IsOld = true;
     Assert.IsTrue(person["IsOld"]);
+```
 
 #### Expose non-dynamic objects as dynamic
 
+```C#
     public class Contact
     {
         public string Name { get; set; }
@@ -69,6 +74,7 @@ A ready-to-use expando class is `Expando`. Upon initialization, a flag controls 
 
     dynContact.Name = "John";
     Assert.AreEqual("John", contact.Name);
+```
 
 ## Usage
 Expandos can be sucessfully used where a dynamic context is useful. Examples:
