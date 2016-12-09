@@ -140,3 +140,21 @@ Now we can use the defined command as if it was a method of the data context:
 ```C#
     var entity = await dataContext.MyFindAsync<MyClass>(new FindContext<MyClass>(123)).PreserveThreadContext();
 ```
+
+## Built-in command contracts
+
+### Find command
+
+### CreateEntity command
+
+### PersistChanges command
+
+## Base implementations for the data infrastructure
+What we discussed so far was only a framework for the data infrastructure. Kephas provides also base implementations for data contexts and most used commands.
+
+### `DataContextBase`
+This class provides a base implementation for a _data context_.
+
+### `FindCommandBase`
+This class provides a base implementation for a _find command_.
+
