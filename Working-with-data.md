@@ -40,7 +40,7 @@ A data command has basically only one method: `ExecuteAsync`, which takes as par
     /// <summary>
     /// Contract for data commands, with typed operationContext and result.
     /// </summary>
-    /// <typeparam name="TContext">Type of the operationContext.</typeparam>
+    /// <typeparam name="TContext">Type of the operation context.</typeparam>
     /// <typeparam name="TResult">Type of the result.</typeparam>
     public interface IDataCommand<in TOperationContext, TResult> : IDataCommand
         where TOperationContext : IDataOperationContext
@@ -81,21 +81,20 @@ A data command has basically only one method: `ExecuteAsync`, which takes as par
         {
             var dataContext = operationContext.DataContext;
             var entities = await dataContext.Query<T>().Where(e => ((IIdentifiable)e).Id == operationContext.Id)
-                                .Take(2)
                                 .ToListAsync(cancellationToken: cancellationToken)
                                 .PreserveThreadContext();
             if (entities.Count > 1)
             {
-                throw new AmbiguousMatchDataException(string.Format(Strings.DataContext_FindOneAsync_AmbiguousMatch_Exception, $"Id == {operationContext.Id}"));
+                throw new AmbiguousMatchDataException($"Multiple entities found for Id = {operationContext.Id}."));
             }
 
             Exception exception = null;
             if (entities.Count == 0)
             {
-                exception = new NotFoundDataException(string.Format(Strings.DataContext_FindAsync_NotFound_Exception, operationContext.Id));
+                exception = new NotFoundDataException($"Entity wit Id = {operationContext.Id} not found."));
                 if (operationContext.ThrowIfNotFound)
                 {
-                    throw new NotFoundDataException(string.Format(Strings.DataContext_FindAsync_NotFound_Exception, operationContext.Id));
+                    throw exception;
                 }
             }
 
