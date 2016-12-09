@@ -60,13 +60,14 @@ A data command has basically only one method: `ExecuteAsync`, which takes as par
 
 ### Example of a custom find command
 
+First of all we will define the command itself, then an extension method for the data context to make the use of the command easier.
+
 ```C#
     /// <summary>
     /// Custom implementation of a find command.
     /// </summary>
     /// <typeparam name="T">The entity type.</typeparam>
-    public abstract class MyFindCommand<T> : DataCommandBase<IFindContext, IFindResult<T>>, IFindCommand<TDataContext, T>
-        where TDataContext : IDataContext
+    public abstract class MyFindCommand<T> : DataCommandBase<IFindContext, IFindResult<T>>
         where T : class
     {
         /// <summary>
@@ -102,4 +103,40 @@ A data command has basically only one method: `ExecuteAsync`, which takes as par
             return result;
         }
     }
+
+    //...
+
+    public static class DataContextExtensions
+    {
+        //...
+
+        /// <summary>
+        /// Searches for the entity with the provided ID and returns it asynchronously.
+        /// </summary>
+        /// <typeparam name="T">The type of the entity.</typeparam>
+        /// <param name="dataContext">The data context.</param>
+        /// <param name="findContext">Context for the find operation.</param>
+        /// <param name="cancellationToken">The cancellation token (optional).</param>
+        /// <returns>
+        /// A promise of the found entity.
+        /// </returns>
+        public static async Task<T> MyFindAsync<T>(
+            this IDataContext dataContext,
+            IFindContext findContext,
+            CancellationToken cancellationToken = default(CancellationToken))
+            where T : class
+        {
+            Contract.Requires(dataContext != null);
+
+            var findCommand = dataContext.CreateCommand<MyFindCommand<T>>();
+            var result = await findCommand.ExecuteAsync(findContext, cancellationToken).PreserveThreadContext();
+            return result.Entity;
+        }
+    }
+```
+
+Now we can use the defined command as if it was a method of the data context:
+
+```C#
+    var entity = await dataContext.MyFindAsync<MyClass>(new FindContext<MyClass>(123)).PreserveThreadContext();
 ```
