@@ -12,7 +12,11 @@ The ambient services are services used at the topmost level in the application. 
 
 The `IAmbientServices` interface provides the following methods:
 * `GetService(serviceType: Type): object`: gets the service registered with the provided type.
-* `RegisterService(serviceType: Type, service: object)`: registers the service with the provided service type.
+* `RegisterService(serviceType: Type, service: object)`: registers the service instance with the provided service type.
+* `RegisterService(serviceType: Type, serviceFactory: Func<object>)`: registers the service factory with the provided service type. This is useful when the control of the instantiation of ambient services is a requirement.
+* `IsRegistered(serviceType: Type): boolean`: indicates whether a service with the provided type is registered as ambient service.
+
+> Note: Invoking `RegisterService()` methods multiple times with the same service type will override the previous registrations (last call wins).
 
 Inherited functionality:
 * Inherits from the .NET's `IServiceProvider` (where the `GetService` is defined).
@@ -65,23 +69,27 @@ By default, there is no application manifest service provided by the framework, 
 
 > Remarks: the application manifest is also an [[expando|Dynamic-expandable-objects-(expandos)#the-iexpando-interface]], so it is possible to add dynamic properties to it at runtime.
 
-## Application bootstrapping
+## Application lifetime management
 
-Bootstrapping the application has a single entry point and this is the bootstrapping service. It provides a single method, ``StartAsync``, which can be invoked to initialize the start procedure.
+### The application manager
 
-* *StartAsync*: method called upon application startup. The context parameter is used to pass to the bootstrapper contextual information required in the initialization process.
+Kephas provides an entry point service called `IAppManager`. Its main functionalities consist of initializing and finalizing the application.
 
-Typically, implementations of the application bootstrapper service will aggregate initializer services, which in turn will start initialization of different application aspects. A default implementation is already provided by Kephas, so there is not really needed to come up with a custom implementation.
+* `InitializeAppAsync(appContext: IAppContext[, cancellationToken: CancellationToken]): Task`: called upon application startup to initialize it. The context parameter is used to pass contextual information required in the initialization process.
+* `FinalizeAppAsync(appContext: IAppContext[, cancellationToken: CancellationToken]): Task`: called upon application termination to finalize it.
+* `AppManifest: IAppManifest`: Property providing the application manifest. This is another way of retrieving the application manifest.
 
-* Service contract: **IAppBootstrapper**
+Typically, implementations of the application manager service will aggregate feature manager services (see the next paragraphs), which in turn will start initialization of different application features. A default implementation is already provided by Kephas, so there is not really needed to come up with a custom implementation.
+
+* Service contract: **IAppManager**
 * Instancing: **singleton (shared)**
 * Mode: **single**
-* Default implementation: **DefaultAppBootstrapper**
+* Default implementation: **DefaultAppManager**
 
-## Application initializers
+## Feature management
 
 Application initializers are services used to initialize the application upon starting. They are typically called in order of their processing priority by the application bootstrapper, but the actual implementation may vary.
 
-* Service contract: **IAppInitializer**
+* Service contract: **IFeatureManager**
 * Instancing: **singleton (shared)**
 * Mode: **multiple**
