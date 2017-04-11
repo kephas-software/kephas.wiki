@@ -10,7 +10,7 @@
 
 [Application Services](Application-Services)
 
-[Application Environment and Bootstrapping](Application-Environment-and-Bootstrapping)
+[Application Environment and Lifetime Management](Application-Environment-and-Lifetime-Management)
 
 [Platform specific implementations](Platform-specific-implementations)
 
