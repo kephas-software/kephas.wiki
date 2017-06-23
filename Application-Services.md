@@ -114,8 +114,9 @@ Example:
 Sometimes it is required to provide custom metadata at the service implementation level, especially for services in multiple mode. This metadata can be collected by the composition infrastructure and provided at the composition time for use in the client services. Because the infrastructure collects this metadata, it needs the information about it. In Kephas, this is implemented by setting the **MetadataAttributes** property to an array of attribute types exposing the metadata.
 
 The following conventions are applied:
-* The attribute types must implement `IMetadataValue<TValue>` interface. The `Value` property will provide the value associated to the metadata key.
-* The attribute type without the “Attribute” suffix will be the metadata key.
+* The attribute types provided in the **MetadataAttributes** provide the metadata values. The values are collected in two ways:
+  * If the attribute implements `IMetadataValue<TValue>` interface, then the `Value` property will provide the value associated to the metadata key, and the attribute type name without the “Attribute” suffix will be the metadata key. For example, an `EntityTypeAttribute` will generate metadata with name **EntityType** and value as described previously.
+  * All the attribute properties annotated with the `[MetadataValue]` attribute are collected as metadata. This attribute accepts a value name as parameter. If a value name is provided, this name is used as metadata name, otherwise **{AttributeMetadataName}{PropertyName}** will be the metadata name, where **AttributeMetadataName** is the attribute type name without the “Attribute” suffix, and **PropertyName** is the name of the annotated property holding the value.
 * When declaring the contract, the supported metadata attributes must be declared.
 * The attributes must be set at the service implementations level.
 
