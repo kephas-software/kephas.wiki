@@ -140,13 +140,13 @@ Example:
     }	
 
     // The two classes below define the custom Operation metadata attribute.
-    [Operation("+")]
+    [Operation("+", Name = "Addition")]
     public class AddOperation : IOperation
     {
         public int Compute(int op1, int op2) => op1 + op2;
     }
 
-    [Operation("-")]
+    [Operation("-", Name = "Subtraction")]
     public class SubtractOperation : IOperation
     {
         public int Compute(int op1, int op2) => op1 - op2;
