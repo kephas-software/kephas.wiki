@@ -134,6 +134,9 @@ Example:
         object IMetadataValue.Value => this.Value;
 
         public string Value { get; }
+
+        [MetadataValue]
+        public string Name { get; } // this property will generate a metadata with name OperationName.
     }	
 
     // The two classes below define the custom Operation metadata attribute.
