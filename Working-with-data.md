@@ -68,15 +68,85 @@ Multiple command implementations may be provided targeting specific data context
 
 > Note: The data context uses composition to get an instance of the command to use, and each request must create a new command instance, otherwise unexpected behavior may occur. Therefore it is strongly discouraged to mark the application service contracts as _shared_.
 
+> Note: Also in this step the specific operation context type (where the input parameters will be provided) and the specific expected result type will be defined, if the command requires it. They must specialize the `IDataOperationContext` and `IDataCommandResult` respectively.
+
 ```C#
     /// <summary>
-    /// Contract for find commands retrieving one entity.
+    /// Contract for find commands retrieving one entity based on a predicate.
     /// </summary>
-    [AppServiceContract(AllowMultiple = true, MetadataAttributes = new[] { typeof(DataContextTypeAttribute) })]
+    [AppServiceContract(AllowMultiple = true, 
+                        MetadataAttributes = new[] { typeof(DataContextTypeAttribute) })]
     public interface IFindOneCommand : IDataCommand<IFindOneContext, IFindResult>
     {
-        // AllowMultiple = true indicate that multiple implementations may be provided
-        // DataContextTypeAttribute as metadata attribute indicate that the implementations may specify a target data context type
+        // AllowMultiple = true indicate that multiple implementations may be provided.
+        // DataContextTypeAttribute as metadata attribute indicate that
+        // the implementations may specify a target data context type.
+    }
+
+    /// <summary>
+    /// Interface for data operation contexts of the <see cref="IFindOneCommand"/>.
+    /// </summary>
+    public interface IFindOneContext : IDataOperationContext
+    {
+        /// <summary>
+        /// Gets the criteria of the entity to find.
+        /// </summary>
+        Expression Criteria { get; }
+
+        /// <summary>
+        /// Gets the type of the entity.
+        /// </summary>
+        Type EntityType { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether to throw an exception if an entity is not found.
+        /// </summary>
+        bool ThrowIfNotFound { get; }
+    }
+
+    /// <summary>
+    /// Generic interface for data operation contexts of the <see cref="IFindOneCommand"/>.
+    /// </summary>
+    /// <typeparam name="TEntity">Type of the entity.</typeparam>
+    public interface IFindOneContext<TEntity> : IFindOneContext
+    {
+        /// <summary>
+        /// Gets the criteria of the entity to find.
+        /// </summary>
+        /// <remarks>
+        /// Overrides the untyped expression from the base interface
+        /// to provide LINQ-support.
+        /// </remarks>
+        new Expression<Func<TEntity, bool>> Criteria { get; }
+    }
+
+```
+
+#### Provide data context specific implementation of the command
+
+After the service contract was defined, the service implementing it is created. For convenience, the base class `DataCommandBase<TOperationContext, TResult>` may be used.
+
+> Important: Do not forget to annotate the command service with the targeted data context type. The match is not exact, but done on a compatibility basis. This means that if a data context instantiating a command may find multiple being compatible with it (target compatible types, like the base type `DataContextBase`). The current strategy will choose the command targeting the most specific data context.
+
+```C#
+    /// <summary>
+    /// Base class for find commands retrieving one result.
+    /// </summary>
+    [DataContextType(typeof(DataContextBase))]
+    public class FindOneCommand : DataCommandBase<IFindOneContext, IFindResult>, IFindOneCommand
+    {
+        //...
+    }
+
+    // The command below targets a very specific data context, the MongoDataContext, while the one above should work for all specializing the `DataContextBase`.
+
+    /// <summary>
+    /// Command for persisting changes for <see cref="MongoDataContext"/>.
+    /// </summary>
+    [DataContextType(typeof(MongoDataContext))]
+    public class MongoPersistChangesCommand : PersistChangesCommand
+    {
+        //...
     }
 
 ```
