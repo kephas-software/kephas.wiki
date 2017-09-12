@@ -120,6 +120,17 @@ Multiple command implementations may be provided targeting specific data context
         new Expression<Func<TEntity, bool>> Criteria { get; }
     }
 
+    /// <summary>
+    /// Interface for the find result.
+    /// </summary>
+    public interface IFindResult : IDataCommandResult
+    {
+        /// <summary>
+        /// Gets the found entity or <c>null</c> if no entity could be found.
+        /// </summary>
+        object Entity { get; }
+    }
+
 ```
 
 #### Provide data context specific implementation of the command
@@ -135,103 +146,66 @@ After the service contract was defined, the service implementing it is created. 
     [DataContextType(typeof(DataContextBase))]
     public class FindOneCommand : DataCommandBase<IFindOneContext, IFindResult>, IFindOneCommand
     {
-        //...
+        //... implement the command execution
     }
 
     // The command below targets a very specific data context, the MongoDataContext, while the one above should work for all specializing the `DataContextBase`.
 
     /// <summary>
-    /// Command for persisting changes for <see cref="MongoDataContext"/>.
+    /// Command for persisting changes targeting <see cref="MongoDataContext"/>.
     /// </summary>
     [DataContextType(typeof(MongoDataContext))]
     public class MongoPersistChangesCommand : PersistChangesCommand
     {
-        //...
+        //... implement the command execution
     }
 
 ```
 
-### Example of a custom find command
+#### Provide data context extension methods to make command consumption easier
 
-First of all we will define the command itself, then an extension method for the data context to make the use of the command easier.
+Even if we are ready with the new command, it is not very handy to use it. Here is how we would use it now:
 
 ```C#
-    /// <summary>
-    /// Custom implementation of a find command.
-    /// </summary>
-    /// <typeparam name="T">The entity type.</typeparam>
-    public abstract class MyFindCommand<T> : DataCommandBase<IFindContext, IFindResult<T>>
-        where T : class
-    {
-        /// <summary>
-        /// Executes the data command asynchronously.
-        /// </summary>
-        /// <param name="operationContext">The operation context.</param>
-        /// <param name="cancellationToken">(Optional) the cancellation token.</param>
-        /// <returns>
-        /// A promise of a <see cref="IDataCommandResult"/>.
-        /// </returns>
-        public override async Task<IFindResult<T>> ExecuteAsync(IFindContext operationContext, CancellationToken cancellationToken = default(CancellationToken))
-        {
-            var dataContext = operationContext.DataContext;
-            var entities = await dataContext.Query<T>().Where(e => ((IIdentifiable)e).Id == operationContext.Id)
-                                .ToListAsync(cancellationToken: cancellationToken)
-                                .PreserveThreadContext();
-            if (entities.Count > 1)
-            {
-                throw new AmbiguousMatchDataException($"Multiple entities found for Id = {operationContext.Id}."));
-            }
+    var command = dataContext.CreateCommand<IFindOneCommand>();
+    var findContext = new FindOneContext
+                      {
+                           Criteria = criteria,
+                           ThrowIfNotFound = false,
+                      }
+    var result = await command.ExecuteAsync(findContext).PreserveThreadContext();
+    var foundEntity = result.Entity; // yupee, got the entity! but it was a loooong way to get there :(.
+```
 
-            Exception exception = null;
-            if (entities.Count == 0)
-            {
-                exception = new NotFoundDataException($"Entity wit Id = {operationContext.Id} not found."));
-                if (operationContext.ThrowIfNotFound)
-                {
-                    throw exception;
-                }
-            }
+So, the next step would be to provide an extension method for the data context to wrap up all this stuff.
 
-            var result = new FindResult<T>(entities.Count == 0 ? default(T) : (T)entities[0], exception: exception);
-            return result;
-        }
-    }
-
-    //...
-
+```C#
     public static class DataContextExtensions
     {
         //...
 
-        /// <summary>
-        /// Searches for the entity with the provided ID and returns it asynchronously.
-        /// </summary>
-        /// <typeparam name="T">The type of the entity.</typeparam>
-        /// <param name="dataContext">The data context.</param>
-        /// <param name="findContext">Context for the find operation.</param>
-        /// <param name="cancellationToken">The cancellation token (optional).</param>
-        /// <returns>
-        /// A promise of the found entity.
-        /// </returns>
-        public static async Task<T> MyFindAsync<T>(
-            this IDataContext dataContext,
-            IFindContext findContext,
+        public static async Task<T> FindOneAsync<T>(
+            this IDataContext dataContext, 
+            Expression<Func<T, bool>> criteria,
+            bool throwIfNotFound = true,
             CancellationToken cancellationToken = default(CancellationToken))
             where T : class
         {
-            Contract.Requires(dataContext != null);
+            Requires.NotNull(dataContext, nameof(dataContext));
+            Requires.NotNull(criteria, nameof(criteria));
 
-            var findCommand = dataContext.CreateCommand<MyFindCommand<T>>();
-            var result = await findCommand.ExecuteAsync(findContext, cancellationToken).PreserveThreadContext();
-            return result.Entity;
+            var findOneContext = new FindOneContext<T>(dataContext, criteria, throwIfNotFound);
+            var command = (IFindOneCommand)dataContext.CreateCommand(typeof(IFindOneCommand));
+            var result = await command.ExecuteAsync(findOneContext, cancellationToken).PreserveThreadContext();
+            return (T)result.Entity;
         }
     }
 ```
-
 Now we can use the defined command as if it was a method of the data context:
 
 ```C#
-    var entity = await dataContext.MyFindAsync<MyClass>(new FindContext<MyClass>(123)).PreserveThreadContext();
+    var entity = await dataContext.FindOneAsync<Customer>(c => c.Name == "John" && c.FamilyName == "Doe", throwIfNotFound: false).PreserveThreadContext();
+    // much better :)
 ```
 
 ## Built-in command contracts
