@@ -149,7 +149,8 @@ After the service contract was defined, the service implementing it is created. 
         //... implement the command execution
     }
 
-    // The command below targets a very specific data context, the MongoDataContext, while the one above should work for all specializing the `DataContextBase`.
+    // The command below targets a very specific data context, the MongoDataContext,
+    // while the one above should work for all specializing the `DataContextBase`.
 
     /// <summary>
     /// Command for persisting changes targeting <see cref="MongoDataContext"/>.
@@ -174,7 +175,8 @@ Even if we are ready with the new command, it is not very handy to use it. Here 
                            ThrowIfNotFound = false,
                       }
     var result = await command.ExecuteAsync(findContext).PreserveThreadContext();
-    var foundEntity = result.Entity; // yupee, got the entity! but it was a loooong way to get there :(.
+    var foundEntity = result.Entity;
+    // yupee, got the entity! but it was a loooong way to get there :(.
 ```
 
 So, the next step would be to provide an extension method for the data context to wrap up all this stuff.
@@ -204,8 +206,10 @@ So, the next step would be to provide an extension method for the data context t
 Now we can use the defined command as if it was a method of the data context:
 
 ```C#
-    var entity = await dataContext.FindOneAsync<Customer>(c => c.Name == "John" && c.FamilyName == "Doe", throwIfNotFound: false).PreserveThreadContext();
-    // much better :)
+    var foundEntity = await dataContext.FindOneAsync<Customer>(
+                          c => c.Name == "John" && c.FamilyName == "Doe",
+                          throwIfNotFound: false).PreserveThreadContext();
+    // way better :)
 ```
 
 ## Built-in command contracts
