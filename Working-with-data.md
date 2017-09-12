@@ -21,6 +21,7 @@ However, this kind of working with a data context does not seem very natural, li
 In the first case, on one hand you have the freedom of defining as many commands as wanted, specific to the chosen data persistence framework, while in the second case you have simplicity. To achieve both of them, Kephas does the data manipulation through the means of commands, but also provides extension methods to get the simplicity of second example above.
 
 ## The architecture of a command
+### The `IDataCommand` interface and `DataCommandBase` base class
 A data command has basically only one method: `ExecuteAsync`, which takes as parameters an operation context and returns a promise (task) of a result. The base interface to be implemented by a command is `IDataCommand`, which has its generic flavor `IDataCommand<TOperationContext, TResult>`. However, to ease the definition of commands, a base class `DataCommandBase<TOperationContext, TResult>` is provided, where only the generic ExecuteAsync method should be implemented.
 
 ```C#
@@ -56,6 +57,24 @@ A data command has basically only one method: `ExecuteAsync`, which takes as par
         /// </returns>
         Task<TResult> ExecuteAsync(TOperationContext operationContext, CancellationToken cancellationToken = default(CancellationToken));
     }
+```
+
+### Steps in implementing a data context command
+1 Define the command application service contract
+The data context uses composition to get an instance of the command to use, so the commands will provide an application service contract and one or more service implementations.
+Multiple command implementations may be provided targeting specific data context implementations (different data context implementations may be provided for relational databases, NoSQL databases, or graph databases), so that the targeted data context finds the appropriate command to use. For example, a `MongoDBFindOneCommand` will indicate that it targets a `MongoDBDataContext`.
+
+> Note: The data context uses composition to get an instance of the command to use, and each request must create a new command instance, otherwise unexpected behavior may occur. Therefore it is strongly discouraged to mark the application service contracts as _shared_.
+
+```C#
+    /// <summary>
+    /// Contract for find commands retrieving one entity.
+    /// </summary>
+    [AppServiceContract(AllowMultiple = true, MetadataAttributes = new[] { typeof(DataContextTypeAttribute) })]
+    public interface IFindOneCommand : IDataCommand<IFindOneContext, IFindResult>
+    {
+    }
+
 ```
 
 ### Example of a custom find command
