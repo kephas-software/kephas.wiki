@@ -3,7 +3,33 @@ Data is one of the most important parts of an application. To leverage working w
 ## The general architecture
 All data operations are performed through a _data context_. The data context is responsible for holding a local cache of data and for instantiating _commands_. The commands are actually the performers of data operations and are tightly coupled to the data context that created them.
 
-In the following you can see a generic use of commands with a data context (pseudo-code):
+### The _data context_
+
+The _data context_ is the entry point in regard to data operations. Its main responsibilities are:
+
+* _Query the data_ and retrieve the results. There are no restrictions regarding the implementation of the data querying, so it's up to the implementation to use, for example, a first or a second level cache. All the information controlling how the querying should be performed may be specified in the `queryOperationContext` parameter, which is an expando that can be customized freely.
+
+* Create the _commands_. As explained in the following, the strategy for creating the commands will choose the most appropriate one for the calling data context.
+
+* Provide _entity information_. This is information attached to each entity in the internal cache regarding its ID, change state, original data, and many more.
+
+* _Attach_ and _detach_ entities. These operations add/remove entities to/from the internal cache.
+
+Apart from these, the data context:
+
+* _is a contextual object_: the consumers may access the [[Application-Environment-and-Lifetime-Management#ambient-services|ambient services]] and use the data context as an [[Dynamic-expandable-objects-(expandos)|expando]] object, dynamically adding and accessing values to it/from it.
+
+* _is initializable and disposable_: implements the `IInitializable` and `IDisposable` interfaces to control its lifetime.
+
+### The _data context factory_
+
+Due to the fact that ...
+
+### The _data commands_
+
+The _data commands_ extend the data context functionality beyond the minimalist one defined by the `IDataContext` interface.
+
+The generic use of commands with a data context (pseudo-code):
 
 ```C#
     var dataContext = CreateDataContext();
