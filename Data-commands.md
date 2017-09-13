@@ -191,4 +191,4 @@ Now we can use the defined command as if it was a method of the data context:
 ```
 
 ## Synchronous commands
-Most data operations are by design asynchronous, but some do not need this overhead, for example because they work with data in the local cache, like marking entities for deletion or discarding the im-memory changes. For such data commands, they need to implement the `ISyncDataCommand` interface or, more comfortable, specialize `SyncDataCommandBase`.
+Most data operations are by design asynchronous, but some do not need this overhead, for example because they work with data in the local cache, like marking entities for deletion or discarding the in-memory changes. For such data commands, they need to implement the `ISyncDataCommand` interface or, more comfortable, specialize `SyncDataCommandBase`.
