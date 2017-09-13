@@ -1,7 +1,9 @@
 Data is one of the most important parts of an application. To leverage working with it, Kephas provides an abstract data infrastructure which allows data manipulation (CRUD), validation and support for various behaviors.
 
 ## The general architecture
-All data operations are performed through a _data context_. The data context is responsible for holding and managing a local cache of data and for instantiating _commands_. The commands are actually the performers of data operations and are tightly coupled to the data context that created them.
+All data operations are performed through a _data context_. The data context is responsible for holding and managing a local cache of data and for instantiating [[Data-commands|commands]]. The commands are actually the performers of data operations, integrate data behaviors, and are tightly coupled to the data context that created them.
+
+Data contexts are created by a _data context factory_, which is a shared application service, by providing a data store name. The factory uses configured data store information and associated services to get it and to initialize the data context.
 
 ### The _data context_
 
@@ -33,22 +35,13 @@ Data contexts are dependent on initialization data, which typically contains at 
 
 ### The _data commands_
 
-The _data commands_ extend the data context functionality beyond the minimalist one defined by the `IDataContext` interface.
+The [[data commands|Data-commands]] extend the data context functionality beyond the minimalist one defined by the `IDataContext` interface. Kephas provides built-in commands for the following data operations:
 
-## Built-in command contracts
+* Create entity
+* Delete entity
+* Persist changes
+* Discard changes
+* Find by ID
+* Find by criteria
 
-### Find command
-
-### CreateEntity command
-
-### PersistChanges command
-
-## Base implementations for the data infrastructure
-What we discussed so far was only a framework for the data infrastructure. Kephas provides also base implementations for data contexts and most used commands.
-
-### `DataContextBase`
-This class provides a base implementation for a _data context_.
-
-### `FindCommandBase`
-This class provides a base implementation for a _find command_.
-
+These operations provide the basic infrastructure for data manipulation, but for some scenarios this might not be enough. Some examples might be _update_ commands fired against all entities matching a specific criteria, calling stored procedures, or supporting all kinds of _upsert_ variations. With Kephas, the developer is free to define as many commands as needed, tailored for specific needs and data stores of all kinds. For a step-by-step tutorial, check the [[data commands|Data-commands]] page.
