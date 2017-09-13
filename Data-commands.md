@@ -1,5 +1,4 @@
-## The design of a data command
-### The `IDataCommand` interface and `DataCommandBase` base class
+## The `IDataCommand` interface and `DataCommandBase` base class
 A data command has basically only one method: `ExecuteAsync`, which takes as parameters an operation context and returns a promise (task) of a result. The base interface to be implemented by a command is `IDataCommand`, which has its generic flavor `IDataCommand<TOperationContext, TResult>`. However, to ease the definition of commands, a base class `DataCommandBase<TOperationContext, TResult>` is provided, where only the generic ExecuteAsync method should be implemented.
 
 ```C#
@@ -37,9 +36,9 @@ A data command has basically only one method: `ExecuteAsync`, which takes as par
     }
 ```
 
-### Steps in implementing a data context command
+## Steps in implementing a data context command
 
-#### Define the command application service contract
+### Define the command application service contract
 
 The data context uses composition to get an instance of the command to use, so the commands will provide an application service contract and one or more service implementations.
 
@@ -112,7 +111,7 @@ Multiple command implementations may be provided targeting specific data context
 
 ```
 
-#### Provide data context specific implementation of the command
+### Provide data context specific implementation of the command
 
 After the service contract was defined, the service implementing it is created. For convenience, the base class `DataCommandBase<TOperationContext, TResult>` may be used.
 
@@ -142,7 +141,7 @@ After the service contract was defined, the service implementing it is created. 
 
 ```
 
-#### Provide data context extension methods to make command consumption easier
+### Provide data context extension methods to make command consumption easier
 
 Even if we are ready with the new command, it is not very handy to use it. Here is how we would use it now:
 
