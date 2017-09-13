@@ -40,14 +40,16 @@ The generic use of commands with a data context (pseudo-code):
 ```C#
     var dataContext = CreateDataContext();
     var persistChangesCommand = dataContext.CreateCommand<IPersistChangesCommand>();
-    var result = await persistChangesCommand.ExecuteAsync(new PersistChangesContext(dataContext));
+    var result = await persistChangesCommand.ExecuteAsync(new PersistChangesContext(dataContext))
+                                            .PreserveThreadContext();
 ```
 
 However, this kind of working with a data context does not seem very natural, like the one below:
 
 ```C#
     var dataContext = CreateDataContext();
-    var result = await dataContext.PersistChangesAsync(new PersistChangesContext(dataContext));
+    var result = await dataContext.PersistChangesAsync()
+                                  .PreserveThreadContext();
 ```
 
 In the first case, on one hand you have the freedom of defining as many commands as wanted, specific to the chosen data persistence framework, while in the second case you have simplicity. To achieve both of them, Kephas does the data manipulation through the means of commands, but also provides extension methods to get the simplicity of second example above.
