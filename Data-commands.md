@@ -42,9 +42,10 @@ A data command has basically only one method: `ExecuteAsync`, which takes as par
 #### Define the command application service contract
 
 The data context uses composition to get an instance of the command to use, so the commands will provide an application service contract and one or more service implementations.
+
 Multiple command implementations may be provided targeting specific data context implementations (different data context implementations may be provided for relational databases, NoSQL databases, or graph databases), so that the targeted data context finds the appropriate command to use. For example, a `MongoDBFindOneCommand` will indicate that it targets a `MongoDBDataContext`.
 
-> Note: The data context uses composition to get an instance of the command to use, and each request must create a new command instance, otherwise unexpected behavior may occur. Therefore it is strongly discouraged to mark the application service contracts as _shared_.
+> Note: When the data context creates the command through composition, it must get a new instance, otherwise unexpected behavior may occur. Therefore it is strongly discouraged to mark the application service contracts as _shared_.
 
 > Note: Also in this step the specific operation context type (where the input parameters will be provided) and the specific expected result type will be defined, if the command requires it. They must specialize the `IDataOperationContext` and `IDataCommandResult` respectively.
 
