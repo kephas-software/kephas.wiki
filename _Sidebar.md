@@ -20,7 +20,9 @@
 
 [Architecture of data access](Architecture-of-data-access)
 
-[Data commands](Data-commands)
+[Data Commands](Data-Commands)
+
+[Data Behaviors](Data-Behaviors)
 
 ### Modelling
 
