@@ -1,7 +1,7 @@
 Data is one of the most important parts of an application. To leverage working with it, Kephas provides an abstract data infrastructure which allows data manipulation (CRUD), validation and support for various behaviors.
 
 ## The general architecture
-All data operations are performed through a _data context_. The data context is responsible for holding a local cache of data and for instantiating _commands_. The commands are actually the performers of data operations and are tightly coupled to the data context that created them.
+All data operations are performed through a _data context_. The data context is responsible for holding and managing a local cache of data and for instantiating _commands_. The commands are actually the performers of data operations and are tightly coupled to the data context that created them.
 
 ### The _data context_
 
@@ -23,7 +23,13 @@ Apart from these, the data context:
 
 ### The _data context factory_
 
-Due to the fact that ...
+Data contexts are dependent on initialization data, which typically contains at least data store connection information. Due to the fact that multiple physical data stores may be served by the same data context implementation and that by design, at one time, a data context instance may be connected to a single physical data store, there must be a factory service that creates a data context for a given connection. This is the _data context factory_ application service.
+
+* _CreateDataContext(dataStoreName, [initializationContext]): IDataContext_: This is the only method of the factory service which creates a data context instance and initializes it.
+  * _dataStoreName_: indicates the name of the data store. This identifies typically an entry in the configuration where connection information and other initialization data is provided.
+  * _initializationContext_: provides contextual information for data context initialization.
+
+> Note: The consumer of the _CreateDataContext_ method takes the full responsibility of disposing correctly the received _data context_.
 
 ### The _data commands_
 
