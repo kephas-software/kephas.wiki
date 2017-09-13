@@ -2,6 +2,8 @@
 
 [Foreword](Foreword)
 
+### Core Components
+
 [Dynamic expandable objects](Dynamic-expandable-objects-(expandos))
 
 [Composition/Dependency Injection](Composition-and-Dependency-Injection)
@@ -14,6 +16,10 @@
 
 [Platform specific implementations](Platform-specific-implementations)
 
-[Working with data](Working-with-data)
+### Data Management
+
+[Architecture of data access](Architecture-of-data-access)
+
+### Modelling
 
 [Multidimensional Model](Multidimensional-Model)
