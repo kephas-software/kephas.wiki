@@ -1,5 +1,5 @@
 ## The `IDataCommand` interface and `DataCommandBase` base class
-A data command has basically only one method: `ExecuteAsync`, which takes as parameters an operation context and returns a promise (task) of a result. The base interface to be implemented by a command is `IDataCommand`, which has its generic flavor `IDataCommand<TOperationContext, TResult>`. However, to ease the definition of commands, a base class `DataCommandBase<TOperationContext, TResult>` is provided, where only the generic ExecuteAsync method should be implemented.
+A data command has basically only one method: `ExecuteAsync`, which takes an operation context as parameters and returns a promise (task) of a result. The base interface to be implemented by a command is `IDataCommand`, which has its generic flavor `IDataCommand<TOperationContext, TResult>`. However, to ease the definition of commands, a base class `DataCommandBase<TOperationContext, TResult>` is provided, where only the generic ExecuteAsync method should be implemented.
 
 ```C#
     public interface IDataCommand
@@ -189,3 +189,6 @@ Now we can use the defined command as if it was a method of the data context:
                           throwIfNotFound: false).PreserveThreadContext();
     // way better :)
 ```
+
+## Synchronous commands
+Most data operations are by design asynchronous, but some do not need this overhead, for example because they work with data in the local cache, like marking entities for deletion or discarding the im-memory changes. For such data commands, they need to implement the `ISyncDataCommand` interface or, more comfortable, specialize `SyncDataCommandBase`.
