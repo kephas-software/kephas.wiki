@@ -1,4 +1,4 @@
-## The architecture of a data command
+## The design of a data command
 ### The `IDataCommand` interface and `DataCommandBase` base class
 A data command has basically only one method: `ExecuteAsync`, which takes as parameters an operation context and returns a promise (task) of a result. The base interface to be implemented by a command is `IDataCommand`, which has its generic flavor `IDataCommand<TOperationContext, TResult>`. However, to ease the definition of commands, a base class `DataCommandBase<TOperationContext, TResult>` is provided, where only the generic ExecuteAsync method should be implemented.
 
