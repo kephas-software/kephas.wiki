@@ -158,7 +158,7 @@ Even if we are ready with the new command, it is not very handy to use it. Here 
     // yupee, got the entity! but it was a loooong way to get there :(.
 ```
 
-So, the next step would be to provide an extension method for the data context to wrap up all this stuff.
+So, to achieve the simplicity of simply calling the command on the data context, the next step would be to provide an extension method to wrap up all this stuff.
 
 ```C#
     public static class DataContextExtensions
