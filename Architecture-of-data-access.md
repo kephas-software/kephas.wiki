@@ -44,4 +44,4 @@ The [[data commands|Data-commands]] extend the data context functionality beyond
 * Find by ID
 * Find by criteria
 
-These operations provide the basic infrastructure for data manipulation, but for some scenarios this might not be enough. Some examples might be _update_ commands fired against all entities matching a specific criteria, calling stored procedures, or supporting all kinds of _upsert_ variations. With Kephas, the developer is free to define as many commands as needed, tailored for specific needs and data stores of all kinds. For a step-by-step tutorial, check the [[data commands|Data-commands]] page.
+These operations provide the basic infrastructure for data manipulation, but for some scenarios this might not be enough. For example, _update_ commands fired against all entities matching a specific criteria, calling stored procedures, or supporting all kinds of _upsert_ variations are specific cases where there is no built-in support. With Kephas, the developer is free to define as many commands as needed, tailored for specific needs and data stores of all kinds. For a step-by-step tutorial, check the [[data commands|Data-commands]] page.
