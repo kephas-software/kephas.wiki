@@ -24,6 +24,14 @@
 
 [Data Behaviors](Data-Behaviors)
 
+### Messaging
+
+[Architecture of messaging](Architecture-of-messaging)
+
+[In-Process message handling](In-Process-message-handling)
+
+[Distributed message handling](Distributed-message-handling)
+
 ### Modelling
 
 [Multidimensional Model](Multidimensional-Model)
