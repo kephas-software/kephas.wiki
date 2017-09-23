@@ -39,7 +39,7 @@ Events are a special case of messages targeting the _Publisher/Subscriber_ patte
 A message handler is an [[application service|Application Services]] processing a message of a given type and, optionally, name.
 * implements the `IMessageHandler<TMessage>` application service contract.
 * provides the `ProcessAsync` method where the message handling takes place.
-* (optionally) is annotated with the `[MessageName]` attribute, to indicate an additional 
+* (optionally) is annotated with the `[MessageName]` attribute, to indicate the name of the handled message in case of _weakly typed_ messages.
 
 Typically, a message handler specializes the `MessageHandlerBase<TMessage, TResponseMessage>` base class, which takes care of basic message type checks and provides an overridable typed `ProcessAsync` method.
 
