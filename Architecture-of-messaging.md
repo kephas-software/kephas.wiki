@@ -11,7 +11,7 @@ To anticipate a little bit, using the messaging infrastructure is as simple as t
 
 ```C#
     var message = new PingMessage();
-    var pingBack = await requestProcessor.ProcessAsync(message).PreserveThreadContext();
+    var pingBack = await messageProcessor.ProcessAsync(message).PreserveThreadContext();
     var serverTime = pingBack.ServerTime;
 ```
 
@@ -23,9 +23,11 @@ The message is the content of communication. A message:
 * implements `IMessage`. This is only a marker interface so that messages may be identified as such and no other kind of objects are communicated.
 * is serializable. This is somehow natural, as the communication may happen inter-processes and even across machines.
 
-Message types play an important role, as they are used to filter message handlers (more about this in the [[message handlers|Architecture-of-messaging#Message handlers]] section. Additionally, a message may provide a name, also used in the same purpose, retrieved:
-* as the _MessageName_ property of the message class -or-
-* as the dynamic _MessageName_ property in the case of a dynamic message object.
+## Strongly typed and weakly typed messages
+
+The message type plays an important role, as it is used to filter message handlers (more about this in the [[message handlers|Architecture-of-messaging#Message handlers]] section. However, there are so called _weakly typed_ messages, which hold actually a category of messages that for some reason cannot be _strongly typed_, typically used in distributed scenarios and coming from external sources. These _weakly typed_ messages will provide a name, used for discriminating the message handlers, retrieved as:
+* the _MessageName_ property of the message class -or-
+* the dynamic _MessageName_ property in the case of a dynamic message object.
 
 ## Events
 
@@ -34,10 +36,13 @@ Events are a special case of messages targeting the _Publisher/Subscriber_ patte
 
 # Message handlers
 
-A message handler is an [[Application Services|application service]] processing a message of a given type.
+A message handler is an [[application service|Application Services]] processing a message of a given type and, optionally, name.
 * implements the `IMessageHandler<TMessage>` application service contract.
 * provides the `ProcessAsync` method where the message handling takes place.
+* (optionally) is annotated with the `[MessageName]` attribute, to indicate an additional 
 
 Typically, a message handler specializes the `MessageHandlerBase<TMessage, TResponseMessage>` base class, which takes care of basic message type checks and provides an overridable typed `ProcessAsync` method.
 
 > Note: message handlers are **NOT** shared application services. This is by design, so that any resources hold during the message processing can be disposed freely at the end. Therefore they can be safely implemented as _statefull_.
+
+> It is the sole responsibility of the message processor to make sure that the handler receives the appropriate messages which it is registered for. The message handler assumes it receives only messages of the declared type and name.
