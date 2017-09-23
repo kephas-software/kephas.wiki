@@ -1,0 +1,1 @@
+Application components and services are just pieces in a big puzzle, requiring in most cases to interact and communicate. The simplest interaction is when inside a component the counterpart is identified either directly or by the means of [[dependency injection|Composition and Dependency Injection]].
