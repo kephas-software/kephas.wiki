@@ -15,10 +15,12 @@ To anticipate a little bit, using the messaging infrastructure is as simple as t
     var serverTime = pingBack.ServerTime;
 ```
 
+So, there is no information whatsoever about who processes the message, only the message processor taking the responsibility of carrying this to a good end.
+
 # Messages
 
 The message is the content of communication. A message:
-* implements _IMessage_. This is only a marker interface so that messages may be identified as such and no other kind of objects are communicated.
+* implements `IMessage`. This is only a marker interface so that messages may be identified as such and no other kind of objects are communicated.
 * is serializable. This is somehow natural, as the communication may happen inter-processes and even across machines.
 
 Message types play an important role, as they are used to filter message handlers (more about this in the [[message handlers|Architecture-of-messaging#Message handlers]] section. Additionally, a message may provide a name, also used in the same purpose, retrieved:
@@ -28,6 +30,14 @@ Message types play an important role, as they are used to filter message handler
 ## Events
 
 Events are a special case of messages targeting the _Publisher/Subscriber_ pattern. An event:
-* implements _IEvent_. This is also a marker interface inheriting from _IMessage_.
+* implements `IEvent`. This is also a marker interface inheriting from `IMessage`.
 
 # Message handlers
+
+A message handler is an [[Application Services|application service]] processing a message of a given type.
+* implements the `IMessageHandler<TMessage>` application service contract.
+* provides the `ProcessAsync` method where the message handling takes place.
+
+Typically, a message handler specializes the `MessageHandlerBase<TMessage, TResponseMessage>` base class, which takes care of basic message type checks and provides an overridable typed `ProcessAsync` method.
+
+> Note: message handlers are **NOT** shared application services. This is by design, so that any resources hold during the message processing can be disposed freely at the end. Therefore they can be safely implemented as _statefull_.
