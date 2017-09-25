@@ -56,6 +56,8 @@ The service taking care of message processing is the message processor. It is a 
   * _message_: the message to process.
   * _context_: contextual information related to the particular call. If no processing context is provided, a default one will be created. The processor ensures that the context contains the processor itself, the original message to be processed, and the handler which is at that moment handling the message. This information may be useful in the [[processing filters|Architecture-of-messaging#Processing filters]], as described in the following sections.
 
+Kephas provides a default implementation, see the [[default message processor|In-Process-message-handling#the-defaultmessageprocessor]] for more information about it.
+
 # Handler selectors
 
 The typical message bus implementations do not filter the message handlers, leaving them the responsibility of handling or not handling a particular message. In Kephas, this responsibility is delegated to the handler selectors, which decide if and how the handlers are filtered before letting them handle a message. They provide two methods for interaction with the message processor:
