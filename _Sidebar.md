@@ -12,7 +12,11 @@
 
 [Application Services](Application-Services)
 
-[Application Environment and Lifetime Management](Application-Environment-and-Lifetime-Management)
+[Application Environment (old)](Application-Environment-and-Lifetime-Management)
+
+[Application Environment](Application-Environment)
+
+[Application Lifetime Management](Application-Lifetime-Management)
 
 [Platform specific implementations](Platform-specific-implementations)
 
