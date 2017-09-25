@@ -56,3 +56,11 @@ As expected, the feature managers are invoked in their dependency order, however
 
 * if feature A depends on feature B, the feature manager for B is called before the one for A during initialization, and the one for A before the one for B during finalization.
 * if no dependency between A and B can be inferred, neither direct nor indirect, then the defined [[priority order|Application-Services#processing-priority]] will provide the invocation order.
+
+## Application and feature life cycle behaviors
+
+### `IAppLifecycleBehavior`
+...
+
+### `IFeatureLifecycleBehavior`
+...
