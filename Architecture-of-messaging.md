@@ -39,6 +39,7 @@ Events are a special case of messages targeting the _Publisher/Subscriber_ patte
 A message handler is an [[application service|Application Services]] processing a message of a given type and, optionally, name.
 * implements the `IMessageHandler<TMessage>` application service contract.
 * provides the `ProcessAsync` method where the message handling takes place.
+  * `ProcessAsync(message: TMessage, context: IMessageProcessingContext, token: CancellationToken): Task<IMessage>`
 * (optionally) is annotated with the `[MessageName]` attribute, to indicate the name of the handled message in case of _weakly typed_ messages.
 
 Typically, a message handler specializes the `MessageHandlerBase<TMessage, TResponseMessage>` base class, which takes care of basic message type checks and provides an overridable typed `ProcessAsync` method.
@@ -46,3 +47,33 @@ Typically, a message handler specializes the `MessageHandlerBase<TMessage, TResp
 > Note: message handlers are **NOT** shared application services. This is by design, so that any resources hold during the message processing can be disposed freely at the end. Therefore they can be safely implemented as _statefull_.
 
 > It is the sole responsibility of the message processor to make sure that the handler receives the appropriate messages which it is registered for. The message handler assumes it receives only messages of the declared type and name.
+
+# The message processor
+
+The service taking care of message processing is the message processor. It is a [[shared application service|Application Services]] which is in charge of selecting the appropriate handler (or handlers) for a particular message, ensuring that that (or those) handlers handle the message, and returning a response. It provides a single method:
+
+* `ProcessAsync(message: IMessage, [context: IMessageProcessingContext], [token: CancellationToken]): Task<IMessage>`
+  * _message_: the message to process.
+  * _context_: contextual information related to the particular call. If no processing context is provided, a default one will be created. The processor ensures that the context contains the processor itself, the original message to be processed, and the handler which is at that moment handling the message. This information may be useful in the [[processing filters|Architecture-of-messaging#Processing filters]], as described in the following sections.
+
+## The `DefaultMessageProcessor`
+
+Kephas provides the `DefaultMessageProcessor` class, a [[low override priority|Application-Services#override-priority]] message processor. It provides a basic, overridable functionality for processing messages, which should be enough for most cases.
+
+* It aggregates [[message handler selectors|Architecture-of-messaging#Handler selectors]] and calls them to provide a list of message handlers to process a particular message, in their [[processing priority|Application-Services#processing-priority]] order.
+* It aggregates [[processing filters|Architecture-of-messaging#Processing filters]] and calls them before and after each handler's `ProcessAsync` call.
+
+> Note that the message processor is an in-process service. However, if the handlers themselves go beyond the process boundary it is their sole responsibility and, at the same time, freedom.
+
+The flow of the `ProcessAsync` implementation is as follows:
+* Resolve the processing filters, ordered by their processing priority.
+* Resolve the handlers, as provided by the handler selectors called in their processing priority order.
+* Call each handler to process the message, **awaiting for their response**.
+** Before calling the handler, the ordered filters are invoked.
+** After calling the handler, the filters are invoked in the inverse order.
+* Returns the response of the last called handler.
+
+# Handler selectors
+
+# Processing filters
+
