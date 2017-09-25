@@ -28,7 +28,7 @@
 
 ### Messaging
 
-[Architecture of messaging](Architecture-of-messaging)
+[The architecture of messaging infrastructure](Architecture-of-messaging)
 
 [In-Process messaging](In-Process-messaging)
 
