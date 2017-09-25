@@ -50,7 +50,7 @@ Typically, a message handler specializes the `MessageHandlerBase<TMessage, TResp
 
 # The message processor
 
-The service taking care of message processing is the message processor. It is a [[shared application service|Application Services]] which is in charge of selecting the appropriate handler (or handlers) for a particular message, ensuring that that (or those) handlers handle the message, and returning a response. It provides a single method:
+The service taking care of message processing is the message processor. It is a [[shared application service|Application-Services#shared-scope-shared-or-instance-based-services]] which is in charge of selecting the appropriate handler (or handlers) for a particular message, ensuring that that (or those) handlers handle the message, and returning a response. It provides a single method:
 
 * `ProcessAsync(message: IMessage, [context: IMessageProcessingContext], [token: CancellationToken]): Task<IMessage>`
   * _message_: the message to process.
@@ -68,12 +68,31 @@ Kephas provides the `DefaultMessageProcessor` class, a [[low override priority|A
 The flow of the `ProcessAsync` implementation is as follows:
 * Resolve the processing filters, ordered by their processing priority.
 * Resolve the handlers, as provided by the handler selectors called in their processing priority order.
+  * Question the selectors in the indicated order whether they can provide handlers for the message.
+  * The first selector answering with `true` is delegated to provide the handlers, the rest are ignored.
 * Call each handler to process the message, **awaiting for their response**.
-** Before calling the handler, the ordered filters are invoked.
-** After calling the handler, the filters are invoked in the inverse order.
+  * Before calling the handler, the ordered filters are invoked.
+  * After calling the handler, the filters are invoked in the inverse order.
 * Returns the response of the last called handler.
 
 # Handler selectors
+
+The typical message bus implementations do not filter the message handlers, leaving them the responsibility of handling or not handling a particular message. In Kephas, this responsibility is delegated to the handler selectors, which decide if and how the handlers are filtered before letting them handle a message. They provide two methods for interaction with the message processor:
+
+* `CanHandle(messageType: Type, messageName: string): boolean`: Indicates whether the selector can handle the indicated message type. This is the method by which the selectors are requested to indicate whether they are in charge of providing the handlers for a specific message type and name.
+* `GetHandlersFactory(messageType: Type, messageName: string): Func<IEnumerable<IMessageHandler>>`: Gets a factory which retrieves the components handling messages of the given type.
+
+## `EventMessageHandlerSelector`
+
+This is a handler selector for [[events|Architecture-of-messaging#Events]]. It returns all the handlers processing the specific event type and name, ordered by their processing priority.
+
+> Note: it has the `Low` processing priority, so that custom code can modify easily the strategy of selecting event handlers.
+
+## `DefaultMessageHandlerSelector`
+
+This is the fallback handler selector for generic messages. It returns a single handler processing the specific message type and name, in the order of override and processing priority. If two or more handlers have the same override and processing priority, an `AmbiguousMetchException` occurs.
+
+> Note: this selector has the lowest processing priority, being the fallback for messages not handled by any other selector.
 
 # Processing filters
 
