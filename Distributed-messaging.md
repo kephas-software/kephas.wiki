@@ -17,6 +17,14 @@ This can be achieved in a simpler way, using the provided extension methods:
     await messageBroker.PublishAsync(new RefreshCacheEvent { Key = "Users" }).PreserveThreadContext();   
 ```
 
+# The distributed messaging flow
+
+The participants in the distributed message flow are:
+
+* The _brokered message_: This is the message being sent through the underlying infrastructure to the processors.
+* The _message broker_: This is the in-process component dispatching the messages by the means of the underlying infrastructure.
+* The _brokered message handler_: This is the [[message handler|Architecture-of-messaging#message-handlers] on the other end, receiving the brokered message and ensuring that it is processed and, if requested, a proper response is sent back.
+
 # Brokered message
 
 A brokered message (`IBrokeredMessage`) is a specialization of a [[message|Architecture-of-messaging#messages]] carrying with it the original message to be processed and some distributed environment information. It can be regarded as an "envelope" transporting the actual message.
@@ -44,6 +52,7 @@ The `IMessageBroker` service contract has the following methods:
 
 The in-process message broker is the Kephas implementation for a message broker dispatching the message to the in-process message processor.
 
-# BrokeredMessageHandler
+# The brokered message handler
 
+Brokered messages are nothing more than [[message|Architecture-of-messaging#messages]] requiring proper handling.
 ...
