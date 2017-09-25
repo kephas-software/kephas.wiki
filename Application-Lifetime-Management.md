@@ -34,15 +34,25 @@ A feature manager provides the following members:
 
 ### Feature metadata
 
-With defining a feature manager the feature metadata may also be defined. This is done by annotating the feature manager service with the `[FeatureInfo]` attribute, where the feature name and the feature dependencies are declared.
+With defining a feature manager the feature metadata may also be defined. This is done by annotating the feature manager service with the `[FeatureInfo]` attribute, where the feature _name_ and the feature _dependencies_ are declared.
 
 ```C#
     [ProcessingPriority(Priority.AboveNormal)]
-    [FeatureInfo(Feature.Web, dependencies: new[] { Feature.Database })]
+    [FeatureInfo("Web", dependencies: new[] { "Database" })]
     public class WebHostFeatureManager : FeatureManagerBase
     {
+        // This feature is called "Web" and it depends on the "Database" feature.
         //...
     }
 ```
 
-The order of invoking the feature managers is given by the
+If no `[FeatureInfo]` attribute is declared:
+* the feature name is considered to be the name of the service class without the _FeatureManager_ or _Manager_ ending.
+* the feature has no dependencies.
+
+### Feature manager invocation order
+
+As expected, the feature managers are invoked in their dependency order, however combined with the [[priority order|Application-Services#processing-priority]]. This means that the following rules are applied in this very order:
+
+* if feature A depends on feature B, the feature manager for B is called before the one for A during initialization, and the one for A before the one for B during finalization.
+* if no dependency between A and B can be inferred, neither direct nor indirect, then the defined [[priority order|Application-Services#processing-priority]] will provide the invocation order.
