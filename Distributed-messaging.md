@@ -36,6 +36,7 @@ A brokered message (`IBrokeredMessage`) is a specialization of a [[message|Archi
 * _Sender_: contains information about the message sender. For some broadcasts, it can be used to not forward the message to the original sender.
 * _Channel_: contains the channel to use. If not provided, the default channel will be used.
 * _IsOneWay_: indicates whether the sender awaits an answer to the message, or is just a _fire and forget_ scenario.
+* _Timeout_: the timeout for requests awaiting for a response.
 
 ## Brokered message builder
 
@@ -53,9 +54,10 @@ The `IMessageBroker` service contract has the following methods:
 
 ## `InProcessMessageBroker`
 
-The in-process message broker is the Kephas implementation for a message broker dispatching the message to the in-process message processor.
+The in-process message broker is the Kephas implementation for a message broker dispatching the message to the in-process message processor. It has the [[lowest override priority|Application-Services#override-priority]].
+
+> This is the default message broker used when no custom one has been defined. It is recommended to use real-world implementations, using established message queuing infrastructure.
 
 # The brokered message handler
 
-Brokered messages are nothing more than [[message|Architecture-of-messaging#messages]] requiring proper handling.
-...
+Brokered messages are nothing more than [[message|Architecture-of-messaging#messages]] requiring proper handling. The brokered message handler is the default implementation forwarding the contained message to the in-process [[message processor|Architecture-of-messaging#the-message-processor]]
