@@ -28,7 +28,7 @@
 
 [Architecture of messaging](Architecture-of-messaging)
 
-[In-Process message handling](In-Process-message-handling)
+[In-Process messaging](In-Process-messaging)
 
 [Distributed messaging](Distributed-messaging)
 
