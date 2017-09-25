@@ -1,9 +1,32 @@
-The [[message processing|Architecture-of-messaging]] is an in-process feature, which is not bad _per se_ but, in distributed scenarios, is limiting.
+The [[message processing|Architecture-of-messaging]] is an in-process feature, which is not bad _per se_ but, in distributed scenarios, is limiting. The distributed messaging fills the gap by providing infrastructure components that can communicate in a distributed environment.
 
-IMessageBroker
+# Brokered message
 
-InProcessMessageBroker
+A brokered message (`IBrokeredMessage`) is a specialization of a [[message|Architecture-of-messaging#messages]] carrying with it the original message to be processed and some distributed environment information. It can be regarded as an "envelope" transporting the actual message.
 
-BrokeredMessageHandler
+* _Message_: the message to be actually processed.
+* _Sender_: contains information about the message sender. For some broadcasts, it can be used to not forward the message to the original sender.
+* _Channel_: contains the channel to use. If not provided, the default channel will be used.
+* _IsOneWay_: indicates whether the sender awaits an answer to the message, or is just a _fire and forget_ scenario.
+
+## Brokered message builder
+
+A brokered message exposes a multitude of settings. To overcome the complexity on one hand, and to make use of a fluid API on the other hand, Kephas provides the `BrokeredMessageBuilder` class.
+
+# The message broker
+
+This is a [[shared application service|Application-Services#shared-scope-shared-or-instance-based-services]] dispatching messages through a channel to registered processors.
+
+The `IMessageBroker` service contract has the following methods:
+
+* `DispatchAsync(brokeredMessage: IBrokeredMessage, [cancellationToken: CancellationToken]): Task<IMessage>`: Dispatches the brokered message asynchronously.
+  * Depending on the _IsOneWay_ information in the brokered message, it waits for a response or not.
+* `CreateBrokeredMessageBuilder(): BrokeredMessageBuilder`: Creates a brokered message builder. Inheritors may provide custom builders, but by default the `BrokeredMessageBuilder` is instantiated.
+
+## `InProcessMessageBroker`
+
+The in-process message broker is the Kephas implementation for a message broker dispatching the message to the in-process message processor.
+
+# BrokeredMessageHandler
 
 ...
