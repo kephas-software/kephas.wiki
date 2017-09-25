@@ -30,7 +30,7 @@
 
 [In-Process message handling](In-Process-message-handling)
 
-[Distributed message handling](Distributed-message-handling)
+[Distributed messaging](Distributed-messaging)
 
 ### Modelling
 
