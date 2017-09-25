@@ -20,7 +20,7 @@
 
 ### Data Management
 
-[Architecture of data access](Architecture-of-data-access)
+[The architecture of data access infrastructure](Architecture-of-data-access)
 
 [Data Commands](Data-Commands)
 
