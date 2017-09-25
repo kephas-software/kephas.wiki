@@ -1,5 +1,22 @@
 The [[message processing|Architecture-of-messaging]] is an in-process feature, which is not bad _per se_ but, in distributed scenarios, is limiting. The distributed messaging fills the gap by providing infrastructure components that can communicate in a distributed environment.
 
+Using the messaging infrastructure is a little more elaborate:
+
+```C#
+    var message = messageBroker.CreateBrokeredMessageBuilder()
+                      .WithMessage(new RefreshCacheEvent { Key = "Users" })
+                      .IsOneWay();
+    // ensure the message has been sent
+    await messageBroker.DispatchAsync(message).PreserveThreadContext();   
+```
+
+This can be achieved in a simpler way, using the provided extension methods:
+
+```C#
+    // ensure the message has been sent
+    await messageBroker.PublishAsync(new RefreshCacheEvent { Key = "Users" }).PreserveThreadContext();   
+```
+
 # Brokered message
 
 A brokered message (`IBrokeredMessage`) is a specialization of a [[message|Architecture-of-messaging#messages]] carrying with it the original message to be processed and some distributed environment information. It can be regarded as an "envelope" transporting the actual message.
