@@ -75,6 +75,8 @@ The flow of the `ProcessAsync` implementation is as follows:
   * After calling the handler, the filters are invoked in the inverse order.
 * Returns the response of the last called handler.
 
+> Note: if the handler throws an exception, the processing filters are called in the _after_ method. with the exception information set in the context. However, if a filter throws an exception during the processing, it interrupts the flow and the exception is thrown to the caller. This is by design, so that, for example, authorization filters are able to interrupt the processing flow.
+
 # Handler selectors
 
 The typical message bus implementations do not filter the message handlers, leaving them the responsibility of handling or not handling a particular message. In Kephas, this responsibility is delegated to the handler selectors, which decide if and how the handlers are filtered before letting them handle a message. They provide two methods for interaction with the message processor:
@@ -96,3 +98,7 @@ This is the fallback handler selector for generic messages. It returns a single 
 
 # Processing filters
 
+The processing of a message may be intercepted be message processing filters, before and after the actual handler invocation. They can do various things, like auditing, authorization checking, or whatever other functionality may be needed. Filters are shared application services, so they should no store any processing information, but use exclusively the processing context for such scenarios. They provide two methods:
+
+* `BeforeProcessAsync(context: IMessageProcessingContext, token: CancellationToken): Task`: Interception called before invoking the handler to process the message.
+* `AfterProcessAsync(context: IMessageProcessingContext, token: CancellationToken): Task`: Interception called after invoking the handler to process the message.
