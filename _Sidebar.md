@@ -12,8 +12,6 @@
 
 [Application Services](Application-Services)
 
-[Application Environment (old)](Application-Environment-and-Lifetime-Management)
-
 [Application Environment](Application-Environment)
 
 [Application Lifetime Management](Application-Lifetime-Management)
