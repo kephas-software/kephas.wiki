@@ -23,7 +23,10 @@ The participants in the distributed message flow are:
 
 * The _brokered message_: This is the message being sent through the underlying infrastructure to the processors.
 * The _message broker_: This is the in-process component dispatching the messages by the means of the underlying infrastructure.
-* The _brokered message handler_: This is the [[message handler|Architecture-of-messaging#message-handlers] on the other end, receiving the brokered message and ensuring that it is processed and, if requested, a proper response is sent back.
+* The _brokered message handler_: This is the [[message handler|Architecture-of-messaging#message-handlers]] on the other end, receiving the brokered message and ensuring that it is processed and, if requested, a proper response is sent back.
+* Infrastructure dependent components which:
+  * send/queue messages.
+  * read the messages and forward them to the in-process [[message processor|Architecture-of-messaging#the-message-processor]] .
 
 # Brokered message
 
