@@ -54,7 +54,7 @@ The `IMessageBroker` service contract has the following methods:
 
 ## `InProcessMessageBroker`
 
-The in-process message broker is the Kephas implementation for a message broker dispatching the message to the in-process message processor. It has the [[lowest override priority|Application-Services#override-priority]].
+The in-process message broker is the Kephas implementation for a message broker dispatching the message to the in-process [[message processor|Architecture-of-messaging#the-message-processor]]. It has the [[lowest override priority|Application-Services#override-priority]].
 
 > This is the default message broker used when no custom one has been defined. It is recommended to use real-world implementations, using established message queuing infrastructure.
 
