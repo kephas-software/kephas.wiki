@@ -1,6 +1,6 @@
 ## The application manager
 
-Kephas provides a [[shared application service|Application-services]] functioning as an entry point for the application, called `IAppManager`. Its main functionalities consist of initializing and finalizing the application.
+Kephas provides a [[shared application service|Application-services]] considered the application's entry point, called `IAppManager`. Its main functionalities consist of initializing and finalizing the application.
 
 * `InitializeAppAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: called upon application startup to initialize it. The context parameter is used to pass contextual information required in the initialization process.
 * `FinalizeAppAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: called upon application termination to finalize it.
