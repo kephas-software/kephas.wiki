@@ -15,7 +15,7 @@ Typically, implementations of the application manager service will aggregate [[f
 
 ## Feature management
 
-Features are functional characteristics of the application, autonomous but usually interconnected. A feature declares:
+_Features_ are functional characteristics of the application, autonomous but usually interconnected. A feature declares:
 * a unique name used for identification.
 * a list of dependencies, which are other features required by the declaring feature to work properly.
 
