@@ -58,8 +58,9 @@ The ``AmbientServicesBuilder`` is the class used for initializing the ambient se
 
 The application manifest is a shared application service providing information about the application being currently executed.
 
-* *AppId*: provides the application ID. This information could be used to identify the application within a microservices federation.
-* *AppVersion*: provides the application version.
+* _AppId_: provides the application ID. This information could be used to identify the application within a microservices federation.
+* _AppVersion_: provides the application version.
+* _Features_: provides a list of [[information data|Application-Lifetime-Management#feature-management]] about the features currently available in the application.
 
 By default, there is no application manifest service provided by the framework, because this is a service which needs to be provided by the most specific application layer. However, the ``AppManifestBase`` class is provided as a convenience base for inferring the ID and the version from the main application assembly.
 
@@ -68,3 +69,17 @@ By default, there is no application manifest service provided by the framework, 
 * Mode: **single**
 
 > Remarks: the application manifest is also an [[expando|Dynamic-expandable-objects-(expandos)#the-iexpando-interface]], so it is possible to add dynamic properties to it at runtime.
+
+> Make sure to add an `AppManifest` class in your main application assembly. The following example code is necessary and, at the same time, sufficient:
+
+```C#
+    /// <summary>
+    /// Provides the application manifest.
+    /// </summary>
+    /// <remarks>
+    /// The information is retrieved from the assembly information.
+    /// </remarks>
+    public class AppManifest : AppManifestBase
+    {
+    }
+```
