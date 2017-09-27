@@ -17,7 +17,8 @@ Typically, implementations of the application manager service will aggregate [[f
 
 _Features_ are functional characteristics of the application, autonomous but usually interconnected. A feature declares:
 * a unique name used for identification.
-* a list of dependencies, which are other features required by the declaring feature to work properly.
+* a version (optional). If not provided, version 0.0.0.0 is considered.
+* a list of dependencies (optional), which are other features required by the declaring feature to work properly.
 
 Example of features could be _database_ or _web server_.
 
