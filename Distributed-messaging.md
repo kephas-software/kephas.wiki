@@ -4,7 +4,7 @@ Using the messaging infrastructure is a little more elaborate:
 
 ```C#
     var message = messageBroker.CreateBrokeredMessageBuilder()
-                      .WithMessage(new RefreshCacheEvent { Key = "Users" })
+                      .WithContent(new RefreshCacheEvent { Key = "Users" })
                       .IsOneWay();
     // ensure the message has been sent
     await messageBroker.DispatchAsync(message).PreserveThreadContext();   
@@ -41,6 +41,15 @@ A brokered message (`IBrokeredMessage`) is a specialization of a [[message|Archi
 ## Brokered message builder
 
 A brokered message exposes a multitude of settings. To overcome the complexity on one hand, and to make use of a fluid API on the other hand, Kephas provides the `BrokeredMessageBuilder` class.
+
+```C#
+    var brokeredMessageBuilder = messageBroker.CreateBrokeredMessageBuilder();
+    var brokeredMessage = brokeredMessageBuilder
+        .WithContent(new RefrechCacheEvent())
+        .OneWay()
+        .BrokeredMessage;
+    return messageBroker.DispatchAsync(brokeredMessage, cancellationToken);
+```
 
 # The message broker
 
