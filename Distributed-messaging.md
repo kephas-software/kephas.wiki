@@ -32,7 +32,7 @@ The participants in the distributed message flow are:
 
 A brokered message (`IBrokeredMessage`) is a specialization of a [[message|Architecture-of-messaging#messages]] carrying with it the original message to be processed and some distributed environment information. It can be regarded as an "envelope" transporting the actual message.
 
-* _Message_: the message to be actually processed.
+* _Content_: the message to be actually processed.
 * _Sender_: contains information about the message sender. For some broadcasts, it can be used to not forward the message to the original sender.
 * _Channel_: contains the channel to use. If not provided, the default channel will be used.
 * _IsOneWay_: indicates whether the sender awaits an answer to the message, or is just a _fire and forget_ scenario.
