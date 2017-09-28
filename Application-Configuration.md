@@ -11,7 +11,7 @@ The `GetSettings<TSettings>([section name])` extension method provides a simple 
 ```C#
     var ambientServicesBuilder = new AmbientServicesBuilder();
     ambientServicesBuilder
-        .WithAppConfigSettings();
+        .WithDefaultAppConfiguration();
 ```
 
 #
