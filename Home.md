@@ -12,6 +12,8 @@ Please consult the wiki pages for information about specific topics.
 
 [Logging](Logging)
 
+[Application Configuration](Application-Configuration)
+
 [Application Services](Application-Services)
 
 [Application Environment](Application-Environment)
