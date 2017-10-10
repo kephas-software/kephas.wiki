@@ -1,3 +1,7 @@
+# In-process messaging flow
+
+![In-Process Messaging](https://github.com/quartz-software/kephas/blob/master/docs/images/messaging/Messaging.In-Process.png)
+
 # The `DefaultMessageProcessor`
 
 Kephas provides the `DefaultMessageProcessor` class, a [[low override priority|Application-Services#override-priority]] message processor. It provides a basic, overridable functionality for processing messages, which should be enough for most cases.
