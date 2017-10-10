@@ -19,6 +19,8 @@ This can be achieved in a simpler way, using the provided extension methods:
 
 # The distributed messaging flow
 
+![Distributed Messaging](https://github.com/quartz-software/kephas/blob/master/docs/images/messaging/Messaging.Inter-Process.png)
+
 The participants in the distributed message flow are:
 
 * The _brokered message_: This is the message being sent through the underlying infrastructure to the processors.
