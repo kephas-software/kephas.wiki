@@ -466,3 +466,42 @@ These services provide the _enabled_ value of an application service (implement 
 ### `DefaultServiceBehaviorProvider`
 
 The `DefaultServiceBehaviorProvider` is the built-in implementation of the _IServiceBehaviorProvider_ application service. It aggregates the enabled rule services and applies them to each of the service or export factory in the list, so that in the end only the enabled ones are returned.
+
+### Example
+
+```C#
+
+    [OverridePriority(Priority.Low)]
+    public class DefaultAppManager : IAppManager
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DefaultAppManager"/> class.
+        /// </summary>
+        /// <param name="serviceBehaviorProvider">The service behavior provider.</param>
+        /// <param name="appLifecycleBehaviorFactories">The application lifecycle behavior factories.</param>
+        /// <param name="featureManagerFactories">The feature manager factories.</param>
+        /// <param name="featureLifecycleBehaviorFactories">The feature lifecycle behavior factories.</param>
+        public DefaultAppManager(
+            IServiceBehaviorProvider serviceBehaviorProvider,
+            ICollection<IExportFactory<IAppLifecycleBehavior, AppServiceMetadata>> appLifecycleBehaviorFactories,
+            ICollection<IExportFactory<IFeatureManager, FeatureManagerMetadata>> featureManagerFactories,
+            ICollection<IExportFactory<IFeatureLifecycleBehavior, AppServiceMetadata>> featureLifecycleBehaviorFactories)
+        {
+            this.AppLifecycleBehaviorFactories = appLifecycleBehaviorFactories == null
+                                                     ? new List<IExportFactory<IAppLifecycleBehavior, AppServiceMetadata>>()
+                                                     : serviceBehaviorProvider.WhereEnabled(appLifecycleBehaviorFactories).ToList();
+
+            this.FeatureManagerFactories = featureManagerFactories == null
+                                               ? new List<IExportFactory<IFeatureManager, FeatureManagerMetadata>>()
+                                               : this.SortEnabledFeatureManagerFactories(
+                                                   serviceBehaviorProvider.WhereEnabled(featureManagerFactories).ToList());
+
+            this.FeatureLifecycleBehaviorFactories = featureLifecycleBehaviorFactories == null
+                                                         ? new List<IExportFactory<IFeatureLifecycleBehavior, AppServiceMetadata>>()
+                                                         : serviceBehaviorProvider.WhereEnabled(featureLifecycleBehaviorFactories).ToList();
+        }
+
+        //...
+
+    }
+```
