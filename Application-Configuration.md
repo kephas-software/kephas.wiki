@@ -37,12 +37,17 @@ While the application configuration should be fine for most cases, when working 
 
 This service implementation is the default for the `IConfiguration<TSettings>` service contract. It is designed to be truly flexible in providing settings of a specific type, by aggregating configuration providers aimed at specific settings types and to which it delegates the settings retrieval. To summarize the flow:
 
-* Get the configuration providers ordered by their [[override|Application-Services#override-priority]] and [[processing priority|Application-Services#processing-priority]].
+* Gets the configuration providers ordered by their [[override|Application-Services#override-priority]] and [[processing priority|Application-Services#processing-priority]].
 * Tries to find a provider handling that specific settings type. If none found, then it looks for another provider handling a compatible settings type. If still none found, then attempts to find one handling all settings types. If still none found, a `NotSupportedException` occurs.
 * Delegates the settings retrieval to that provider.
 * Caches the settings for faster later use.
 
 ### Configuration providers
 
-As described previously, the configuration providers are used to provide settings of a specific type. They are completely free in choosing the proper implementation. However, a fallback provider is the AppConfigurationProvider, which is registered retrieves the 
- falling back to the `IAppConfiguration`
+As described previously, the configuration providers are used to provide settings of a specific type. They are completely free in choosing the proper implementation. A fallback provider is the `AppConfigurationProvider`, which is registered for all settings type, however with the lowest priority, and which gets the settings from the `IAppConfiguration` service.
+
+A configuration provider:
+* declares the handled settings type over the `[SettingsType(type)]` attribute.
+* provides the settings through the `GetSettings(settingsType: Type): object` method.
+
+Another typical configuration provider would be a file based one, for example JSON or XML.
