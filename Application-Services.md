@@ -451,4 +451,18 @@ Example:
 ```
 
 ## Service behaviors
-[TODO]
+
+When dealing with _[[single mode services|Application-Services#Single or multiple mode]]_ the main behavior is controlled by the _override priority_ settings. However, for _multiple mode services_, there may be cases when some of these services should be disabled, for example due to some application configuration options. A typical case may be when some features should be disabled when the licensing model indicates this. For such purposes, Kephas provides the _IServiceBehaviorProvider_ shared application service, which can be used to filter out disabled services of a kind. It exposes the following methods:
+
+* `WhereEnabled(services)`: These methods return from a list of services or export factories only those which are enabled.
+
+### Enabled rule services for application services
+
+These services provide the _enabled_ value of an application service (implement the `IEnabledServiceBehaviorRule<TServiceContract>` contract, the base classes are `EnabledServiceBehaviorRuleBase<TServiceContract>` and `EnabledServiceBehaviorRuleBase<TServiceContract, TServiceImplementation>`)
+
+* `CanApply(context: TContext): boolean`: returns a value indicating whether the rules applies in the provided context.
+* `GetValue(context: TContext): IBehaviorValue<boolean>`: returns the behavior value, where additionally to the value itself may be provided explanatory messages.
+
+### `DefaultServiceBehaviorProvider`
+
+The `DefaultServiceBehaviorProvider` is the built-in implementation of the _IServiceBehaviorProvider_ application service. It aggregates the enabled rule services and applies them to each of the service or export factory in the list, so that in the end only the enabled ones are returned.
