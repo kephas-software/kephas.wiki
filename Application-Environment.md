@@ -20,7 +20,7 @@ The `IAmbientServices` interface provides the following methods:
 
 Inherited functionality:
 * Inherits from the .NET's `IServiceProvider` (where the `GetService` is defined).
-* Is an [[expando|Dynamic-expandable-objects-(expandos)]] object, so that, at runtime, apart from registering services, additional properties may be attached to it on the fly.
+* Is an [[expando|Expando]] object, so that, at runtime, apart from registering services, additional properties may be attached to it on the fly.
 
 ## Ambient services builder
 
