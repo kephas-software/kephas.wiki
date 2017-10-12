@@ -9,7 +9,7 @@ A primitive ambient service is the `IAppConfiguration`, which is an [[expando|Ex
 
 > Note: It is not registered through the `[SharedAppServiceContract]` because it is used by the composition before constructing the dependency injection container, so it needs to be available prior to building the container.
 
-> By default, the `DynamicAppConfiguration` is registered in the [[Application-Environment#ambient-services|ambient services]], which is a service providing for every requested section an empty [[expando|Expando]] object.
+> By default, the `DynamicAppConfiguration` is registered in the [[ambient services|Application-Environment#ambient-services]], which is a service providing for every requested section an empty [[expando|Expando]] object.
 
 ```C#
     var ambientServicesBuilder = new AmbientServicesBuilder();
