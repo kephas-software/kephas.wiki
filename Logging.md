@@ -3,7 +3,7 @@
 * Make loggers available through the [[composition|Composition-and-Dependency-Injection]].
 
 ## The log manager
-The log manager is a service registered in the [[ambient services|Application-Environment-and-Lifetime-Management#ambient-services]], with the `ILogManager` service contract. It provides the following method:
+The log manager is a service registered in the [[ambient services|Application-Environment#ambient-services]], with the `ILogManager` service contract. It provides the following method:
 * `GetLogger(loggerName): ILogger`: retrieves the logger with the provided name.
 
 ## The logger
