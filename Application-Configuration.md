@@ -11,10 +11,38 @@ A primitive ambient service is the `IAppConfiguration`, which is an [[expando|Ex
 
 > By default, the `DynamicAppConfiguration` is registered in the [[ambient services|Application-Environment#ambient-services]], which is a service providing for every requested section an empty [[expando|Expando]] object.
 
+> A useful extension method is `GetAppSettings()` or `GetAppSettings<TSettings>()` which provides access to the `appSettings` section. This may be particularly important when working with the `app.config`/`web.config` files, like described below.
+
+## App.config/Web.config based configuration
+
+The default `DynamicAppConfiguration` does not help much a real world application, considering that typically the configuration is done by using the `app.config`/`web.config` files. For this scenario, it is recommended to use the `DefaultAppConfiguration`, which bases on those files, and the sections are retrieved from the sections in those files.
+
 ```C#
+    // add a reference to the Kephas.Platform package
     var ambientServicesBuilder = new AmbientServicesBuilder();
     ambientServicesBuilder
         .WithDefaultAppConfiguration();
 ```
 
-#
+# Component-based configuration
+
+## The `IConfiguration<TSettings>` service
+
+While the application configuration should be fine for most cases, when working very strictly component oriented it would be more appropriate to access a configuration targeted to that component, if possible injected through composition. This is possible through the `IConfiguration<TSettings>` [[shared application service|Application-Services]].
+
+* This service is itself an [[expando|Expando]] object, where values may be dynamically added.
+* Provides the `Settings: TSettings` property, which returns the settings of the specified type.
+
+## The `Configuration<TSettings>` service implementation
+
+This service implementation is the default for the `IConfiguration<TSettings>` service contract. It is designed to be truly flexible in providing settings of a specific type, by aggregating configuration providers aimed at specific settings types and to which it delegates the settings retrieval. To summarize the flow:
+
+* Get the configuration providers ordered by their [[override|Application-Services#override-priority]] and [[processing priority|Application-Services#processing-priority]].
+* Tries to find a provider handling that specific settings type. If none found, then it looks for another provider handling a compatible settings type. If still none found, then attempts to find one handling all settings types. If still none found, a `NotSupportedException` occurs.
+* Delegates the settings retrieval to that provider.
+* Caches the settings for faster later use.
+
+### Configuration providers
+
+As described previously, the configuration providers are used to provide settings of a specific type. They are completely free in choosing the proper implementation. However, a fallback provider is the AppConfigurationProvider, which is registered retrieves the 
+ falling back to the `IAppConfiguration`
