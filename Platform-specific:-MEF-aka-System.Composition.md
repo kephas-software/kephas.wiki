@@ -10,7 +10,7 @@ This builder class is used to configure the composition container and add it to 
 
 ## The MefAmbientServicesBuilderExtensions
 
-This static class provides convenience methods for initializing the [[composition container|Composition-and-Dependency-Injection]] in the [[ambient services|Application-Environment-and-Bootstrapping#ambient-services]].
+This static class provides convenience methods for initializing the [[composition container|Composition-and-Dependency-Injection]] in the [[ambient services|Application-Environment#ambient-services]].
 
 > Warning: before initializing the composition container, the log manager and the application runtime must be set into the ambient services, otherwise the respective Null services will be used, which do not do anything meaningful.
 
