@@ -13,7 +13,7 @@ By default, there is no application manifest service provided by the framework, 
 * Instancing: **singleton (shared)**
 * Mode: **single**
 
-> Remarks: the application manifest is also an [[expando|Dynamic-expandable-objects-(expandos)#the-iexpando-interface]], so it is possible to add dynamic properties to it at runtime.
+> Remarks: the application manifest is also an [[expando|Expando#the-iexpando-interface]], so it is possible to add dynamic properties to it at runtime.
 
 > Make sure to add an `AppManifest` class in your main application assembly. The following example code is necessary and, at the same time, sufficient:
 
