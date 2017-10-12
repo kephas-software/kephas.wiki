@@ -452,7 +452,7 @@ Example:
 
 ## Service behaviors
 
-When dealing with _[[single mode services|Application-Services#Single or multiple mode]]_ the main behavior is controlled by the _override priority_ settings. However, for _multiple mode services_, there may be cases when some of these services should be disabled, for example due to some application configuration options. A typical case may be when some features should be disabled when the licensing model indicates this. For such purposes, Kephas provides the _IServiceBehaviorProvider_ shared application service, which can be used to filter out disabled services of a kind. It exposes the following methods:
+When dealing with _[[single mode services|Application-Services#single or multiple mode]]_ the main behavior is controlled by the _override priority_ settings. However, for _multiple mode services_, there may be cases when some of these services should be disabled, for example due to some application configuration options. A typical case may be when some features should be disabled when the licensing model indicates this. For such purposes, Kephas provides the _IServiceBehaviorProvider_ shared application service, which can be used to filter out disabled services of a kind. It exposes the following methods:
 
 * `WhereEnabled(services)`: These methods return from a list of services or export factories only those which are enabled.
 
