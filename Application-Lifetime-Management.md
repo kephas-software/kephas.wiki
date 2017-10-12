@@ -97,8 +97,17 @@ As expected, the feature managers are invoked in their dependency order, however
 
 ## Application and feature life cycle behaviors
 
+The life cycle behaviors are applied before/after initialization and before/after finalization of the application or of the feature. They can be used to do stuff like logging, license proofing, auditing, or whatever the application may consider necessary.
+
 ### `IAppLifecycleBehavior`
-...
+
+* `BeforeAppInitializeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called before the application starts its asynchronous initialization. To interrupt the application initialization, simply throw an appropriate exception.
+
+* `AfterAppInitializeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called after the application started its asynchronous initialization.
+
+* `BeforeAppFinalizeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called before the application starts its asynchronous finalization. Caution! Interrupting the finalization may cause the application to remain in an undefined state.
+
+* `AfterAppFinalizeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called after the application completed its asynchronous finalization.
 
 ### `IFeatureLifecycleBehavior`
 ...
