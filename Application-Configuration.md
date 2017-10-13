@@ -33,6 +33,43 @@ While the application configuration should be fine for most cases, when working 
 * This service is itself an [[expando|Expando]] object, where values may be dynamically added.
 * Provides the `Settings: TSettings` property, which returns the settings of the specified type.
 
+Example of usage:
+
+```C#
+
+    // Settings class (DTO)
+
+    public class ConsoleSettings
+    {
+        public string ForeColor { get; set; }
+
+        public string BackColor { get; set; }
+    }
+
+    // Class consuming IConfiguration<ConsoleSettings>.
+
+    public class ConsoleFeatureManager : FeatureManagerBase
+    {
+        private readonly IConfiguration<ConsoleSettings> consoleConfig;
+
+        public ConsoleFeatureManager(IConfiguration<ConsoleSettings> consoleConfig)
+        {
+            this.consoleConfig = consoleConfig;
+        }
+
+        /// <summary>Initializes the feature asynchronously.</summary>
+        /// <param name="appContext">Context for the application.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>A Task.</returns>
+        protected override async Task InitializeCoreAsync(IAppContext appContext, CancellationToken cancellationToken)
+        {
+            Console.BackgroundColor = Enum.Parse<ConsoleColor>(this.consoleConfig.Settings.BackColor);
+            Console.ForegroundColor = Enum.Parse<ConsoleColor>(this.consoleConfig.Settings.ForeColor);
+        }
+    }
+
+```
+
 ## The `Configuration<TSettings>` service implementation
 
 This service implementation is the default for the `IConfiguration<TSettings>` service contract. It is designed to be truly flexible in providing settings of a specific type, by aggregating configuration providers aimed at specific settings types and to which it delegates the settings retrieval. To summarize the flow:
