@@ -101,6 +101,8 @@ The life cycle behaviors are applied before/after initialization and before/afte
 
 ### `IAppLifecycleBehavior`
 
+The behavior interceptors receive as parameter the application context. By default it contains the application manifest and the ambient services.
+
 #### Initialization interceptors
 
 * `BeforeAppInitializeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called before the application starts its asynchronous initialization.
@@ -115,7 +117,25 @@ The life cycle behaviors are applied before/after initialization and before/afte
 
 * `AfterAppFinalizeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called after the application completed its asynchronous finalization.
 
+> Note: To interrupt the application finalization, simply throw an appropriate exception.
 > Caution! Interrupting the finalization by throwing exceptions may cause the application to remain in an undefined state.
 
 ### `IFeatureLifecycleBehavior`
-...
+
+The behavior interceptors receive as parameters the application context and the feature manager metadata, containing the feature name and dependencies.
+
+#### Initialization interceptors
+
+* `BeforeInitializeAsync(appContext: IAppContext, serviceMetadata: FeatureManagerMetadata, [cancellationToken: CancellationToken]): Task`: Interceptor called before the feature starts its asynchronous initialization.
+
+* `AfterInitializeAsync(appContext: IAppContext, serviceMetadata: FeatureManagerMetadata, [cancellationToken: CancellationToken]): Task`: Interceptor called after the feature started its asynchronous initialization.
+
+> Note: To interrupt the feature initialization, simply throw an appropriate exception.
+
+#### Finalization interceptors
+
+* `BeforeFinalizeAsync(appContext: IAppContext, serviceMetadata: FeatureManagerMetadata, [cancellationToken: CancellationToken]): Task`: Interceptor called before the feature starts its asynchronous finalization. 
+
+* `AfterFinalizeAsync(appContext: IAppContext, serviceMetadata: FeatureManagerMetadata, [cancellationToken: CancellationToken]): Task`: Interceptor called after the feature completed its asynchronous finalization.
+
+> Caution! Interrupting the finalization by throwing exceptions may cause the application to remain in an undefined state.
