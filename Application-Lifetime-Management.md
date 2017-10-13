@@ -72,17 +72,22 @@ A feature manager provides the following members:
 
 ### Feature metadata
 
-With defining a feature manager the feature metadata may also be defined. This is done by annotating the feature manager service with the `[FeatureInfo]` attribute, where the feature _name_ and the feature _dependencies_ are declared.
+With defining a feature manager the feature metadata may also be defined. This is done by annotating the feature manager service with the `[FeatureInfo]` attribute.
 
 ```C#
     [ProcessingPriority(Priority.AboveNormal)]
-    [FeatureInfo("Web", dependencies: new[] { "Database" })]
+    [FeatureInfo("Web", version: "1.2.0.0", dependencies: new[] { "Database" })]
     public class WebHostFeatureManager : FeatureManagerBase
     {
         // This feature is called "Web" and it depends on the "Database" feature.
         //...
     }
 ```
+
+The following values may be set:
+* _name_: indicate the feature name (required).
+* _version_: indicate the feature version (optional).
+* _dependencies_: an array of names of the features upon which the annotated feature is dependent.
 
 If no `[FeatureInfo]` attribute is declared:
 * the feature name is considered to be the name of the service class without the _FeatureManager_ or _Manager_ ending.
