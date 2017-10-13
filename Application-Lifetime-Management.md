@@ -101,13 +101,21 @@ The life cycle behaviors are applied before/after initialization and before/afte
 
 ### `IAppLifecycleBehavior`
 
-* `BeforeAppInitializeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called before the application starts its asynchronous initialization. To interrupt the application initialization, simply throw an appropriate exception.
+#### Initialization interceptors
+
+* `BeforeAppInitializeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called before the application starts its asynchronous initialization.
 
 * `AfterAppInitializeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called after the application started its asynchronous initialization.
 
-* `BeforeAppFinalizeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called before the application starts its asynchronous finalization. Caution! Interrupting the finalization may cause the application to remain in an undefined state.
+> Note: To interrupt the application initialization, simply throw an appropriate exception.
+
+#### Finalization interceptors
+
+* `BeforeAppFinalizeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called before the application starts its asynchronous finalization. 
 
 * `AfterAppFinalizeAsync(appContext: IAppContext, [cancellationToken: CancellationToken]): Task`: Interceptor called after the application completed its asynchronous finalization.
+
+> Caution! Interrupting the finalization by throwing exceptions may cause the application to remain in an undefined state.
 
 ### `IFeatureLifecycleBehavior`
 ...
