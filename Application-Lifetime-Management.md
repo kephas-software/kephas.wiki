@@ -44,6 +44,16 @@ Typically, implementations of the application manager service will aggregate [[f
 * Mode: **single**
 * Default implementation: **DefaultAppManager**
 
+### `DefaultAppManager`
+
+* Upon initialization, it sets the features list in the application manifest, so that the features being initialized know what features are available. However, if a manager of an optional feature throws an exception during initialization, the associated feature is removed from the available ones (in the application manifest), so that the other components and services know that the feature is not available anymore.
+
+> Caution: even if an optional feature fails to initialize and is removed from the list of available features, its manager will still be invoked in the finalization phase. This is to ensure that the application cleans up everything it needs to. Therefore, it is the responsibility of that feature manager to handle the partially initialized resources.
+
+* The features are invoked in the order given by the dependency chain and processing priority, that is a dependency is invoked *before* the dependent feature.
+
+> Caution: If a dependent feature is marked with a processing priority higher than one of its dependencies, a circular virtual dependency occurs and the application initialization is interrupted.
+
 ## Feature management
 
 _Features_ are functional characteristics of the application, autonomous but usually interconnected. A feature declares:
