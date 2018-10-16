@@ -38,6 +38,8 @@ Please consult the wiki pages for information about specific topics.
 
 [Distributed messaging](Distributed-messaging)
 
+[Securing the messaging infrastructure](Securing the messaging infrastructure)
+
 ### Modelling
 
 [Multidimensional Model](Multidimensional-Model)
