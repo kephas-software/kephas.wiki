@@ -2,8 +2,8 @@ The responsibility of the message processor during execution is to ensure that t
 
 * `EnsureAuthorizedMessageProcessingBehavior` takes the job of ensuring that the handling of the message is authorized.
   * Retrieves the required permissions as specified at message level.
-  * Identifies the authorization scope.
-  * Invokes the authorization service to authorize the scope for the required permissions.
+  * Identifies the authorization scope by invoking the [[authorization scope service]].
+  * Invokes the [[authorization service]] to authorize the scope for the required permissions.
 
 ## Securing messages
 
