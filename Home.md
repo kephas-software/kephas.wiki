@@ -41,3 +41,7 @@ Please consult the wiki pages for information about specific topics.
 ### Modelling
 
 [Multidimensional Model](Multidimensional-Model)
+
+### Security
+
+[The permission system](Permission-System)
