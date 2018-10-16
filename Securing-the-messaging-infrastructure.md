@@ -7,7 +7,7 @@ The responsibility of the message processor during execution is to ensure that t
 
 ## Securing messages
 
-Messages may be secured by decorating them with the `[RequiresPermission]` attribute, just like entity types.
+Messages may be secured by decorating them with the `[RequiresPermission]` attribute.
 
 Example:
 
