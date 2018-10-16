@@ -47,3 +47,5 @@ Please consult the wiki pages for information about specific topics.
 ### Security
 
 [The permission system](The-Permission-System)
+
+[Authorization Service](Authorization-Service)
