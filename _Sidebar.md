@@ -36,7 +36,7 @@
 
 [Distributed messaging](Distributed-messaging)
 
-[Securing the messaging infrastructure](Securing the messaging infrastructure)
+[Securing the messaging infrastructure](Securing-the-messaging-infrastructure)
 
 ### Modelling
 
