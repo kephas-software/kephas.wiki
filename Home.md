@@ -44,4 +44,4 @@ Please consult the wiki pages for information about specific topics.
 
 ### Security
 
-[The permission system](Permission-System)
+[The permission system](The-Permission-System)
