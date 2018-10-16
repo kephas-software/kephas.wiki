@@ -45,3 +45,5 @@
 ### Security
 
 [The Permission System](The-Permission-System)
+
+[Authorization Service](Authorization-Service)
