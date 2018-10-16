@@ -27,7 +27,7 @@ public abstract class AdminPermission
 
 2. Annotate the assembly/namespace containing the definitions with `[PermissionAssembly]` attribute.
 ```
-[assembly: PermissionAssembly("Tnsa.Foundation.Data.Security.Permissions")]
+[assembly: PermissionAssembly("MyApp.Security.Permissions")]
 ```
 
 3. Use the permission using its .NET type, typically in `[RequiresPermission]` or `[SupportsPermission]` attributes. Alternatively, such attributes support also permission names (strings), but it is not that safe for refactorings.
