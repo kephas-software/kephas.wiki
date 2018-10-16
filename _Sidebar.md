@@ -4,7 +4,7 @@
 
 ### Core Components
 
-[Dynamic expandable objects](Dynamic-expandable-objects-(expandos))
+[Dynamic expandable objects](Expando)
 
 [Composition/Dependency Injection](Composition-and-Dependency-Injection)
 
