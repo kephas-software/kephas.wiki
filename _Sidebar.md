@@ -28,6 +28,8 @@
 
 [Data Behaviors](Data-Behaviors)
 
+[Securing the data](Securing-the-data)
+
 ### Messaging
 
 [The architecture of messaging infrastructure](Architecture-of-messaging)
