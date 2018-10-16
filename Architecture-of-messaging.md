@@ -54,7 +54,7 @@ The service taking care of message processing is the message processor. It is a 
 
 * `ProcessAsync(message: IMessage, [context: IMessageProcessingContext], [token: CancellationToken]): Task<IMessage>`
   * _message_: the message to process.
-  * _context_: contextual information related to the particular call. If no processing context is provided, a default one will be created. The processor ensures that the context contains the processor itself, the original message to be processed, and the handler which is at that moment handling the message. This information may be useful in the [[processing filters|Architecture-of-messaging#Processing filters]], as described in the following sections.
+  * _context_: contextual information related to the particular call. If no processing context is provided, a default one will be created. The processor ensures that the context contains the processor itself, the original message to be processed, and the handler which is at that moment handling the message. This information may be useful in the [[processing behaviors|Architecture-of-messaging#Processing behaviors]], as described in the following sections.
 
 Kephas provides a default implementation, see the [[default message processor|In-Process-messaging#the-defaultmessageprocessor]] for more information about it.
 
@@ -77,9 +77,9 @@ This is the fallback handler selector for generic messages. It returns a single 
 
 > Note: this selector has the lowest processing priority, being the fallback for messages not handled by any other selector.
 
-# Processing filters
+# Processing behaviors
 
-The processing of a message may be intercepted be message processing filters, before and after the actual handler invocation. They can do various things, like auditing, authorization checking, or whatever other functionality may be needed. Filters are shared application services, so they should no store any processing information, but use exclusively the processing context for such scenarios. They provide two methods:
+The processing of a message may be intercepted be message processing behaviors, before and after the actual handler invocation. They can do various things, like auditing, authorization checking, or whatever other functionality may be needed. Behaviors are [[shared application services|Application-Services#shared-scope-shared-or-instance-based-services]], so they should no store any processing information, but use exclusively the processing context for such scenarios. They implement the contract `IMessageProcessingBehavior` which provides two methods:
 
 * `BeforeProcessAsync(context: IMessageProcessingContext, token: CancellationToken): Task`: Interception called before invoking the handler to process the message.
 * `AfterProcessAsync(context: IMessageProcessingContext, token: CancellationToken): Task`: Interception called after invoking the handler to process the message.
