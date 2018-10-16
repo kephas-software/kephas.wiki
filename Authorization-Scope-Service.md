@@ -11,6 +11,12 @@ It is the contract defined as [[shared application service|Application-Services#
 
 ## The authorization scope providers
 
+Providers are services implementing the `IAuthorizationScopeProvider` contract, which in turn provides a single method:
+
+* `Task<(object scope, bool canResolve)> GetAuthorizationScopeAsync(IContext context, CancellationToken cancellationToken = default)`
+  * _context_: the context to inspect.
+  * _return value_: An asynchronous result that yields the authorization scope and a boolean value indicating whether the resolution was successful or not.
+
 ## The DefaultAuthorizationScopeService
 
-The default implementation aggregates
+The default implementation of the authorization scope service aggregates the providers and calls them in the override and then processing priority to try to identify the scope. The scope returned by the first one indicating a resolution success will be returned in turn.
