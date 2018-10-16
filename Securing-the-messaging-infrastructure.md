@@ -4,3 +4,20 @@ The responsibility of the message processor during execution is to ensure that t
   * Retrieves the required permissions as specified at message level.
   * Identifies the authorization scope.
   * Invokes the authorization service to authorize the scope for the required permissions.
+
+## Securing messages
+
+Messages may be secured by decorating them with the `[RequiresPermission]` attribute, just like entity types.
+
+Example:
+
+```
+    /// <summary>
+    /// Message for importing a hierarchy node.
+    /// </summary>
+    [RequiresPermission(typeof(IExportImportPermission))]
+    public class ImportHierarchyMessage : EntityActionMessage
+    {
+        // ...
+    }
+```
