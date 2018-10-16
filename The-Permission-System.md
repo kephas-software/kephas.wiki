@@ -55,5 +55,7 @@ public class ExportHierarchyMessage : EntityActionMessage
 Permissions may be attached to a certain application scope. This can be:
 
 * `Global`: No scoping required for this permission type, it will be granted and verified at global level.
-* `Type`: The scope for this permission is the type.
+* `Type`: The scope for this permission is the entity type.
 * `Instance`: The scope for this permission is the entity instance.
+
+These values are flags which can be combined to provide multiple supported scenarios for a specific permission type.
