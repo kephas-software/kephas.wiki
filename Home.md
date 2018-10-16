@@ -50,4 +50,6 @@ Please consult the wiki pages for information about specific topics.
 
 [The permission system](The-Permission-System)
 
-[Authorization Service](Authorization-Service)
+[Authorization service](Authorization-Service)
+
+[Authorization scope service](Authorization-Scope-Service)
