@@ -9,3 +9,5 @@ Example:
     public interface ICustomer : ...
     {
     }
+
+> Note: If a mixin declares supported permission types, all entity types inheriting that mixin will support those permissions, too.
