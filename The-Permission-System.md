@@ -52,7 +52,7 @@ public class ExportHierarchyMessage : EntityActionMessage
 
 ## Scoping permissions
 
-Permissions may be attached to a certain application scope. This can be:
+Permissions may indicate a certain application scope. This can be:
 
 * `Global`: No scoping required for this permission type, it will be granted and verified at global level.
 * `Type`: The scope for this permission is the entity type.
