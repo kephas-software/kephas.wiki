@@ -49,3 +49,11 @@ public class ExportHierarchyMessage : EntityActionMessage
 ```
 
 > Note: It may be more practical to use interfaces, because this way the inheritance hierarchy can be displayed in a class diagram. Anyway, the interface inheritance model and the grants model can be combined, having the same effect.
+
+## Scoping permissions
+
+Permissions may be attached to a certain application scope. This can be:
+
+* `Global`: No scoping required for this permission type, it will be granted and verified at global level.
+* `Type`: The scope for this permission is the type.
+* `Instance`: The scope for this permission is the entity instance.
