@@ -2,14 +2,14 @@
 ## Aims of a multidimensional model
 ...
 ### Model dimensions
-#### AbstractionLevel
-The **AbstractionLevel** is the dimension identifying the level of abstraction. For example, **Foundation** is the bottom-most layer providing the technical infrastructure functionality; a general purpose **CRM** system may be built upon it providing core CRM functionality; further on a customer specific layer may be added to customize the CRM core with customer specific needs. Following this principle, an application may be structured in such a way that it enables a maximum reuse of the code.
+#### Layer
+The **Layer** is the dimension identifying the level of abstraction. For example, **Foundation** is the bottom-most layer providing the technical infrastructure functionality; a general purpose **CRM** system may be built upon it providing core CRM functionality; further on a customer specific layer may be added to customize the CRM core with customer specific needs. Following this principle, an application may be structured in such a way that it enables a maximum reuse of the code.
 
 * Aggregatable: yes.
 
-> The abstraction level is aggregatable because each layer may provide a further specialization of an application element which, after aggregation, provide an integral functional view of that element.
+> The layer is aggregatable because each dimension element may provide a further specialization of an application component which, after aggregation, provide an integral functional view of that element.
 
-> Caution: the number of application families should be kept small, because they may introduce a complexity which can get out of the control quickly. A number of maximum four (4), including System and Kephas, is the recommended one.
+> Caution: the number of layers should be kept small, because they may introduce a complexity which can get out of the control quickly. A number of maximum four (4), including Foundation, is the recommended one.
 
 #### App
 The **App** dimension is used to model multiple applications or microservices. 
@@ -34,6 +34,7 @@ The **Scope** Dimension identifies an application scope. Application scopes may 
 > The **Scope** dimension is not aggregatable because the scope provides an orthogonal view over the application.
 
 #### Aspect
+
 The **Aspect** dimension identifies orthogonal aspects within the application. Combining them provides an integral view of the model.
 
 * Aggregatable: yes.
