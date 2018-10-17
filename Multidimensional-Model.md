@@ -3,7 +3,7 @@
 ...
 ### Model dimensions
 #### AbstractionLevel
-The **AbstractionLevel** is the dimension identifying the level of abstraction. For example, **Kephas** is the bottom-most layer providing the technical infrastructure functionality; a general purpose **CRM** system may be built upon it providing core CRM functionality; further on a customer specific layer may be added to customize the CRM core with customer specific needs. Following this principle, an application may be structured in such a way that it enables a maximum reuse of the code.
+The **AbstractionLevel** is the dimension identifying the level of abstraction. For example, **Foundation** is the bottom-most layer providing the technical infrastructure functionality; a general purpose **CRM** system may be built upon it providing core CRM functionality; further on a customer specific layer may be added to customize the CRM core with customer specific needs. Following this principle, an application may be structured in such a way that it enables a maximum reuse of the code.
 
 * Aggregatable: yes.
 
