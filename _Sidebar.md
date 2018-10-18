@@ -40,7 +40,7 @@
 
 [Securing the messaging infrastructure](Securing-the-messaging-infrastructure)
 
-### Modelling
+### Modeling
 
 [Multidimensional Model](Multidimensional-Model)
 
