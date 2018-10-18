@@ -27,7 +27,7 @@ The **Module** dimension identifies modules within the application. Modules are 
 
 #### Scope
 
-The **Scope** Dimension identifies an application scope. Application scopes may be domain models, client models,  services and so on.
+The **Scope** Dimension identifies an application scope. Application scopes may be the domain model, the DTO model, the messaging, and so on.
 
 * Aggregatable: no.
 
