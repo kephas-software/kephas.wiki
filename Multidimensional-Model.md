@@ -25,13 +25,13 @@ The **Module** dimension identifies modules within the application. Modules are 
 
 > The Module dimension is not aggregatable because it splits the application horizontally into autonomous units, which can interact with one another.
 
-#### Scope
+#### Area
 
-The **Scope** dimension identifies areas in the application with an in-itself consistency. This can be the domain model, the DTO model, the messaging, and so on.
+The **Area** dimension identifies areas in the application with an in-itself consistency. This can be the domain model, the DTO model, the messaging, and so on.
 
 * Aggregatable: no.
 
-> The **Scope** dimension is not aggregatable because the scope provides an orthogonal view over the application.
+> The **Area** dimension is not aggregatable because areas are distinct across the application.
 
 #### Aspect
 
