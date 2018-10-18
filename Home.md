@@ -42,7 +42,7 @@ Please consult the wiki pages for information about specific topics.
 
 [Securing the messaging infrastructure](Securing-the-messaging-infrastructure)
 
-### Modelling
+### Modeling
 
 [Multidimensional Model](Multidimensional-Model)
 
