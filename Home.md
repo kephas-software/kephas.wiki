@@ -42,6 +42,8 @@ Please consult the wiki pages for information about specific topics.
 
 [Securing the messaging infrastructure](Securing-the-messaging-infrastructure)
 
+[Events](Events)
+
 ### Modeling
 
 [Multidimensional Model](Multidimensional-Model)
