@@ -32,5 +32,5 @@ The central point for event subscription is the *event hub* service.
 # Event flow
 
 * An event is published through the *event publisher* service. Typically this is the *DistributedEventPublisher* implementation.
-* The event is published using the *message broker*.
+* The event is transported using the *message broker*.
 * The *EventHubMessageHandler* endpoint receives the event and notifies all *event hub* subscribers.
