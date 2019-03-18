@@ -1,7 +1,7 @@
-A special case of messages are events. Events are used to Unlike typical message handling, for events there can be more than one handler.
+A special case of messages are events. Unlike typical message handling, for events there can be more than one handler.
 
-* Publish events using the IEventPublisher service.
-* Subscribe to events using the IEventHub service.
+* Publish events using the *IEventPublisher* service.
+* Subscribe to events using the *IEventHub* service.
 
 # Publishing messages
 
