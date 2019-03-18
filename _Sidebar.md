@@ -40,6 +40,8 @@
 
 [Securing the messaging infrastructure](Securing-the-messaging-infrastructure)
 
+[Events](Events)
+
 ### Modeling
 
 [Multidimensional Model](Multidimensional-Model)
