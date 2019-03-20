@@ -200,6 +200,7 @@ Example:
 ```
 
 > Important: make sure to register the metadata attributes *before* creating the composition container, otherwise this will have no effect.
+
 > Currently it is not possible to register a metadata attribute for a specific service, only globally.
 
 ## Configuring the application service implementations
