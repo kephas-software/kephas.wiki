@@ -187,7 +187,20 @@ Example:
 The metadata attributes indicated below are handled automatically by the infrastructure and do not need to be specified by the service implementations.
 * ProcessingPriority
 * OverridePriority
-* AppServiceImplementationType
+* OptionalService
+* ServiceName
+
+#### Registering global service metadata attributes
+Sometimes it may be more comfortable to register a metadata attribute to be used by all services, instead of specifying it when declaring the service contract. This is possible by calling the `AppServiceContractAttribute.RegisterDefaultMetadataAttributeTypes` method.
+
+Example:
+
+```C#
+    AppServiceContractAttribute.RegisterDefaultMetadataAttributeTypes(typeof(MyGreatMetadataAttribute));
+```
+
+> Important: make sure to register the metadata attributes *before* creating the composition container, otherwise this will have no effect.
+> Currently it is not possible to register a metadata attribute for a specific service, only globally.
 
 ## Configuring the application service implementations
 
