@@ -82,7 +82,7 @@ To be able to access metadata, the dependency must be always indicated as `IExpo
 ```
 
 #### Bootstrapping the application
-In this case, a composition container will be created using a container builder. The resulted container will be registered in the `AmbientServices` by the `AmbientServices` builder.
+In this case, a composition container will be created by using one of the `BuildWith*` methods. The resulted container will be registered in the `AmbientServices`.
 
 ```C#
     var ambientServices = new AmbientServices()
@@ -90,6 +90,8 @@ In this case, a composition container will be created using a container builder.
                               .BuildWithAutofac(); // this line uses the composition builder for Autofac
     var compositionContainer = ambientServices.CompositionContainer;
 ```
+
+With no additional references, Kephas provides the `BuildWithLite` method, which uses a lightweight DI container. Additionally, by referencing the `Kephas.Composition.Autofac` or `Kephas.Composition.Mef` packages one can use either the Autofac DI container or the System.Composition one, by invoking `BuildWithAutofac()` or `BuildWithSystemComposition()` extension methods respectively.
 
 #### Using the composition container as a service locator
 For this purpose, simply use the `GetExport`/`GetExports` methods of the composition container. This is however not recommended, because it is hidden in the implementation and is not visible that the component is depending upon the requested service.
