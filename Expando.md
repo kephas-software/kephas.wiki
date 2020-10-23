@@ -105,3 +105,4 @@ A ready-to-use expando class is `Expando`. Upon initialization, a flag controls 
 Expandos can be sucessfully used where a dynamic context is useful. Examples:
 * Context objects, used to provide information about the current execution context, passed along the execution flow.
 * Metadata objects, used to provide meta information about entities and other artifacts.
+* Configuration settings.
