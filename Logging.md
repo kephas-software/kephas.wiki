@@ -62,3 +62,9 @@ Non-composable components and static classes should use the extension method ``a
 ```
 
 > Caution: Make sure that at the time of calling GetLogger, the ambient services are properly initialized with the desired log manager, otherwise a logger doing nothing will be provided.
+
+## Specific implementations
+By default, a `NullLoggerManager` will be used, if not overwritten with a more meaningful implementation like the following:
+* Kephas.Logging.NLog: use `ambientServices.WithNLogManager()`.
+* Kephas.Logging.Serilog: use `ambientServices.WithSerilogManager()`.
+* Kephas.Logging.Log4Net: use `ambientServices.WithLog4NetManager()`.
