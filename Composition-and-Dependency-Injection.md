@@ -54,7 +54,7 @@ Guidelines:
 ##### Importing part as factory
 When an import (property or constructor parameter) should be instantiated multiple times, import it as `IExportFactory<IPart>`. Using `CreateExport().Value`, the dependency is instantiated and composed lazily.
 
-> Caution: if the part is exported as *shared*, then `CreateExport().Value` will return always the same instance.
+> Caution: if the part is exported as *singleton*, then `CreateExport().Value` will return always the same instance.
 
 ##### Importing multiple parts with the same contract type
 Everytime `IEnumerable<>`, `ICollection<>`, or `IList<>` is used as import specification, the composition collects all the services with the indicated contract type and sets the dependency to this enumerated value.
@@ -85,12 +85,10 @@ To be able to access metadata, the dependency must be always indicated as `IExpo
 In this case, a composition container will be created using a container builder. The resulted container will be registered in the `AmbientServices` by the `AmbientServices` builder.
 
 ```C#
-    var ambientServicesBuilder = new AmbientServicesBuilder();
-    await ambientServicesBuilder
-      .WithNLogManager()
-      .WithNet45AppEnvironment()
-      .WithMefCompositionContainerAsync(); // this line uses the composition builder for MEF
-    var compositionContainer = ambientServicesBuilder.AmbientServices.CompositionContainer;
+    var ambientServices = new AmbientServices()
+                              .WithNLogManager()
+                              .BuildWithAutofac(); // this line uses the composition builder for Autofac
+    var compositionContainer = ambientServices.CompositionContainer;
 ```
 
 #### Using the composition container as a service locator
@@ -103,18 +101,12 @@ One use case when this is necessary is, when bootstrapping, the application boot
 ```
 
 #### Creating scoped contexts
-If a component is declared as **scope shared**, it can be accessed **only within a scope with the same name as it was declared**. To create a scoped context, invoke the `CreateScopedContext(scopeName)` of the composition container. This will create a container with the provided scope, and in this scope the shared scoped components may be accessed.
+If a component is declared as **scoped**, it can be accessed **only within a scope with the same name as it was declared**. To create a scoped context, invoke the `CreateScopedContext()` of the composition container. This will create a container with the provided scope, and in this scope the shared scoped components may be accessed.
 
 ##### Example
 
 ```C#
-    public static class ScopeNames
-    {
-        public const string User = "user";
-        public const string Role = "role";
-    }
-
-    [ScopeSharedAppServiceContract(ScopeNames.User)]
+    [ScopedAppServiceContract]
     public interface IGame
     {
     }
@@ -132,16 +124,15 @@ If a component is declared as **scope shared**, it can be accessed **only within
             var failedGame = this.container.GetExport<IGame>();
             
             // this will be ok, same scope
-            var userScopedContainer = this.container.CreateScopedContext(ScopeNames.User);
-            var game = userScopedContainer.GetExport<IGame>();
+            var scopedContainer = this.container.CreateScopedContext();
+            var game = scopedContainer.GetExport<IGame>();
+            var anotherGame = scopedContainer.GetExport<IGame>();
+            Assert.AreSame(game, anotherGame);
 
-            // this call will fail, too, it is another scope.
-            var roleScopedContainer = this.container.CreateScopedContext(ScopeNames.Role);
-            var failedRoleGame = roleScopedContainer.GetExport<IGame>();
-
-            // this will be ok, too.
-            var userScopedWithinRoleScopedContainer = roleScopedContainer.CreateScopedContext(ScopeNames.User);
-            var anotherGame = userScopedWithinRoleScopedContainer.GetExport<IGame>();
+            // this will create a new scope and a new game in this scope.
+            var newScopedContainer = this.container.CreateScopedContext();
+            var newGame = newScopedContainer.GetExport<IGame>();
+            Assert.AreNotSame(game, newGame);
         }
     }
 ```
