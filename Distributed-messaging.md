@@ -1,13 +1,10 @@
-The [[message processing|Architecture-of-messaging]] is an in-process feature, which is not bad _per se_ but, in distributed scenarios, is limiting. The distributed messaging fills the gap by providing infrastructure components that can communicate in a distributed environment.
+The [[message processing|Architecture-of-messaging]] is an in-process feature, which is not _per se_ bad, but in distributed scenarios it is limiting. The distributed messaging fills the gap by providing infrastructure components that can communicate in a such an environment.
 
 Using the messaging infrastructure is a little more elaborate:
 
 ```C#
-    var message = messageBroker.CreateBrokeredMessageBuilder()
-                      .WithContent(new RefreshCacheEvent { Key = "Users" })
-                      .IsOneWay();
     // ensure the message has been sent
-    await messageBroker.DispatchAsync(message).PreserveThreadContext();   
+    await messageBroker.DispatchAsync(new RefreshCacheEvent { Key = "Users" }, ctx => ctx.OneWay()).PreserveThreadContext();   
 ```
 
 This can be achieved in a simpler way, using the provided extension methods:
@@ -40,28 +37,14 @@ A brokered message (`IBrokeredMessage`) is a specialization of a [[message|Archi
 * _IsOneWay_: indicates whether the sender awaits an answer to the message, or is just a _fire and forget_ scenario.
 * _Timeout_: the timeout for requests awaiting for a response.
 
-## Brokered message builder
-
-A brokered message exposes a multitude of settings. To overcome the complexity on one hand, and to make use of a fluid API on the other hand, Kephas provides the `BrokeredMessageBuilder` class.
-
-```C#
-    var brokeredMessageBuilder = messageBroker.CreateBrokeredMessageBuilder();
-    var brokeredMessage = brokeredMessageBuilder
-        .WithContent(new RefrechCacheEvent())
-        .OneWay()
-        .BrokeredMessage;
-    return messageBroker.DispatchAsync(brokeredMessage, cancellationToken);
-```
-
 # The message broker
 
 This is a [[shared application service|Application-Services#shared-scope-shared-or-instance-based-services]] dispatching messages through a channel to registered processors.
 
 The `IMessageBroker` service contract has the following methods:
 
-* `DispatchAsync(brokeredMessage: IBrokeredMessage, [cancellationToken: CancellationToken]): Task<IMessage>`: Dispatches the brokered message asynchronously.
-  * Depending on the _IsOneWay_ information in the brokered message, it waits for a response or not.
-* `CreateBrokeredMessageBuilder(): BrokeredMessageBuilder`: Creates a brokered message builder. Inheritors may provide custom builders, but by default the `BrokeredMessageBuilder` is instantiated.
+* `DispatchAsync(object message, [optionsConfig: Action<IDispatchingContext>], [cancellationToken: CancellationToken]): Task<IMessage>`: Dispatches the brokered message asynchronously.
+  * Depending on the _IsOneWay_ setting in the brokered message, it waits for a response or not.
 
 ## `InProcessMessageBroker`
 
