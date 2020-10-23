@@ -29,7 +29,7 @@ Composable components should just import the logger either through the construct
 #### Example
 
 ```C#
-    [SharedAppServiceContract]
+    [SingletonAppServiceContract]
     public interface IModelContainer
     {
         //...
