@@ -4,7 +4,7 @@
 
 ### Core Components
 
-[Abstractions](tree/master/src/Kephas.Abstractions/README.md)
+[Abstractions](src/Kephas.Abstractions/README.md)
 
 [Dynamic expandable objects](Expando)
 
