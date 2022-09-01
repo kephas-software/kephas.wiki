@@ -4,6 +4,8 @@
 
 ### Core Components
 
+[Abstractions](tree/master/src/Kephas.Abstractions/README.md)
+
 [Dynamic expandable objects](Expando)
 
 [Composition/Dependency Injection](Composition-and-Dependency-Injection)
