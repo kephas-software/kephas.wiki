@@ -4,7 +4,7 @@
 
 ### Core Components
 
-[Dynamic objects](../blob/master/src/Kephas.Abstractions/README.md#dyanmmic-objects)
+[Dynamic objects](../blob/master/src/Kephas.Abstractions/README.md#dynamic-objects)
 
 [Composition/Dependency Injection](Composition-and-Dependency-Injection)
 
