@@ -50,7 +50,7 @@ Please consult the wiki pages for information about specific topics.
 
 ### Security
 
-[The permission system](The-Permission-System)
+[The permission system](../blob/master/src/Kephas.Security.Permissions/README.md)
 
 [Authorization service](Authorization-Service)
 
