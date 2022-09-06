@@ -48,6 +48,6 @@
 
 ### Security
 
-[The permission system](The-Permission-System)
+[The permission system](../blob/master/src/Kephas.Security.Permissions/README.md)
 
 [Authorization Service](Authorization-Service)
