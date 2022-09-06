@@ -6,7 +6,7 @@
 
 [Dynamic objects](../blob/master/src/Kephas.Abstractions/README.md#dynamic-objects)
 
-[Composition/Dependency Injection](Composition-and-Dependency-Injection)
+[Dependency Injection](../blob/master/src/Kephas.Injection/README.md)
 
 [Logging](../blob/master/src/Kephas.Abstractions/README.md#logging)
 
