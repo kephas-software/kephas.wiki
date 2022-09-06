@@ -20,8 +20,6 @@ Please consult the wiki pages for information about specific topics.
 
 [Application Lifetime Management](Application-Lifetime-Management)
 
-[Platform specific implementations](Platform-specific-implementations)
-
 ### Data Management
 
 [The architecture of data access infrastructure](Architecture-of-data-access)
