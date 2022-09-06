@@ -12,8 +12,6 @@
 
 [Application Configuration](Application-Configuration)
 
-[Application Services](Application-Services)
-
 [Application Environment](Application-Environment)
 
 [Application Lifetime Management](Application-Lifetime-Management)
