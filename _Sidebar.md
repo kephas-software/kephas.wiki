@@ -4,11 +4,11 @@
 
 ### Core Components
 
-[Dynamic objects](../blob/master/src/Kephas.Abstractions/README.md#dynamic-objects)
-
 [Dependency Injection](../blob/master/src/Kephas.Injection/README.md)
 
 [Logging](../blob/master/src/Kephas.Abstractions/README.md#logging)
+
+[Dynamic objects](../blob/master/src/Kephas.Abstractions/README.md#dynamic-objects)
 
 [Application Configuration](Application-Configuration)
 
