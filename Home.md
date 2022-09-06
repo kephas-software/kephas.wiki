@@ -6,11 +6,11 @@ Please consult the wiki pages for information about specific topics.
 
 ### Core Components
 
-[Dynamic expandable objects](Expando)
+[Dynamic objects](../blob/master/src/Kephas.Abstractions/README.md#dynamic-objects)
 
-[Composition/Dependency Injection](Composition-and-Dependency-Injection)
+[Dependency Injection](../blob/master/src/Kephas.Injection/README.md)
 
-[Logging](Logging)
+[Logging](../blob/master/src/Kephas.Abstractions/README.md#logging)
 
 [Application Configuration](Application-Configuration)
 
