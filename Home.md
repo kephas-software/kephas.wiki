@@ -8,7 +8,7 @@ Please consult the wiki pages for information about specific topics.
 
 [Dependency Injection](../blob/master/src/Kephas.Injection/README.md)
 
-[Logging](../blob/master/src/Kephas.Abstractions/README.md#logging)
+[Logging](../blob/master/src/Kephas.Logging/README.md)
 
 [Dynamic objects](../blob/master/src/Kephas.Abstractions/README.md#dynamic-objects)
 
